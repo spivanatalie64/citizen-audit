@@ -1,0 +1,2708 @@
+{
+  "baseline": {
+    "note": "First watch-state creation. Baseline inventory in sources.md was assembled November 20, 2026, earlier the same day as this first scheduled run, so the check interval is hours, not days.",
+    "sources_md": "~/workspace/citizen-audit/case1/sources.md",
+    "sources_md_assembled": "2026-11-20"
+  },
+  "case": "Case 1: HCA CHIP reporting (audit.nataliespiva.us)",
+  "job_id": "citizen-audit-watch",
+  "runs": [
+    {
+      "checked_at_local": "2026-11-20T12:05:52-08:00",
+      "checked_at_utc": "2026-11-20T20:06-20:08Z",
+      "checks": [
+        {
+          "finding": "Index still lists reports through 2024 only (2024, 2023, 2022, 2021, 2020...). No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands",
+          "method": "browser.open, page crawled 2026-11-20 20:06 UTC",
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports"
+        },
+        {
+          "finding": "Most current edition remains the February 2026 edition (Exhibit 33 FY2024, Exhibit 34 FYs 2023-2025, released Feb 4-5, 2026). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands",
+          "method": "browser.open + browser.search",
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/"
+        },
+        {
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 supplement (1/15/2025) -- full history still not shown; 2405 net $263,590,840 (NEW $263,599,200 1/1/2024, +$705,393 9/6/2024, -$507,260 5/9/2024, -$206,493 1/15/2025); 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record (no FFY2028 award yet, as expected). No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures FFY2023-FFY2027 confirmed unchanged",
+          "method": "browser.open each award, crawled 2026-11-20 20:07 UTC",
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227"
+        },
+        {
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands",
+          "method": "browser.open (cached crawl 2026-06-16 in the fetcher; page content matches sources.md description)",
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/"
+        },
+        {
+          "finding": "Latest items remain Nov 12, 2026 caseload forecast release and Nov 16, 2026 November revenue forecast release ($76.45B 2025-27, +$195M vs September). Neither mentions CHIP, HCA underreporting, allotments, or $654M/$100M figures. No newer OFM release found.",
+          "gap_touched": "No gap moved",
+          "method": "browser.open + browser.search",
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/ and https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/"
+        },
+        {
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. HCA's position remains only as emailed statements to reporters (Katie Pope) quoted in press, as in sources.md.",
+          "gap_touched": "No gap moved",
+          "method": "browser.search site:hca.wa.gov",
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news"
+        },
+        {
+          "finding": "NON-MATERIAL CHANGE NOTED: a Senate Ways & Means work session is now scheduled for Monday, December 7, 2026, 4:00 PM, SHR 4 and Virtual (sources.md interim check had found no upcoming meetings). Posted agenda items: Economic and review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers: a 10-year analysis of spending in the operating budget; Climate Commitment Act finance update; H.R. 1 changes impacting food assistance programs. No CHIP, HCA reporting, or allotment item on the agenda, and no staff CHIP analysis posted. Not material under the watch definition, but the Dec 7 documents should be re-checked after posting in case a budget-preview document carries CHIP figures.",
+          "gap_touched": "Gap 8 not moved (agenda only)",
+          "method": "browser.open + browser.search",
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305"
+        },
+        {
+          "finding": "Latest ERFC release remains the November 16, 2026 forecast already inventoried in sources.md. No CHIP/allotment content (federal CHIP allotments are not Near General Fund revenue). No newer ERFC release found.",
+          "gap_touched": "No gap moved",
+          "method": "browser.search + browser.open",
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/"
+        },
+        {
+          "finding": "Still not publicly posted anywhere found. Public traces remain only the already-inventoried press items: The Center Square / Brushwood Media Network (Nov 10), Axios Seattle via Muck Rack, Seattle Red, Post Millennial via newshangover.com, plus derivative YouTube/social summaries from Nov 14-16 with no new documents, figures, or agency statements. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of the email, its calculation, or workpapers found.",
+          "gap_touched": "Gap 8 stands",
+          "method": "browser.search for the Oct 28 email, $654M, Senate staff",
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026 (noted in sources.md as upcoming)",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-20T18:05:52-08:00",
+      "checked_at_utc": "2026-11-21T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-21 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-21 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-21 02:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-21 02:06-02:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged from prior run: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted. Joint Legislative-Executive Committee on Budget Transparency meeting Nov 23, 2026 still upcoming, no CHIP document found.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, plus derivative summaries. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026 (noted in sources.md as upcoming)",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-21T00:05:52-08:00",
+      "checked_at_utc": "2026-11-21T08:06-08:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-21 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-21 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-21 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-21 08:06-08:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, plus derivative summaries. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026 (noted in sources.md as upcoming)",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-21T06:05:52-08:00",
+      "checked_at_utc": "2026-11-21T14:06-14:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-21 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-21 14:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-21 14:06-14:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-21 14:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press plus a derivative Rep. Leonard Christian newsletter post on src.wastateleg.org repeating the $654M figure with no new document, calculation, or agency statement -- non-material. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-21T12:05:52-08:00",
+      "checked_at_utc": "2026-11-21T20:06-20:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-21 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-21 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 FY2024 dated Feb 4, 2026; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-21 20:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open + browser.search, crawled 2026-11-21 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, Rep. Leonard Christian newsletter derivative. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-21T18:05:52-08:00",
+      "checked_at_utc": "2026-11-22T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-22 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-22 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-22 02:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-22 02:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press plus derivative Apex News syndication (published 2026-11-20) repeating $654M with no new document, calculation, or agency statement -- non-material. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-22T00:05:52-08:00",
+      "checked_at_utc": "2026-11-22T08:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-22 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-22 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021 (2305/2405 pattern unchanged in prior runs, spot-checked 25/26/27/28 this run)",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-22 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-22 08:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Rep. Leonard Christian newsletter, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-22T06:05:52-08:00",
+      "checked_at_utc": "2026-11-22T14:06-14:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-22 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-22 14:06-14:07 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-22 14:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-22 14:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-22T12:05:52-08:00",
+      "checked_at_utc": "2026-11-22T20:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-22 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-22 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-22 20:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-22 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press plus a derivative Sen. Jim McCune newsletter repeating $654M with no new document, calculation, or agency statement -- non-material. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability meeting Nov 23, 2026",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-22T18:05:52-08:00",
+      "checked_at_utc": "2026-11-23T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-23 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-23 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-23 02:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov + browser.open",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-23 02:06-02:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted. Joint Legislative-Executive Committee on Budget Transparency Nov 23, 2026 2:00 PM agenda now posted (Documents/34306): Pew Charitable Trusts report recommendations, co-chair recommendations, discussion, next steps, public comment -- no CHIP item.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, plus derivative summaries. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency meeting Nov 23, 2026 - check posted documents/video after for any CHIP mention (agenda shows Pew report only)",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-23T00:05:52-08:00",
+      "checked_at_utc": "2026-11-23T08:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-23 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-23 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 FY2024; Exhibit 34 FYs 2023-2025, MBES data as of Sep 9, 2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-23 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Latest HCA news item is Nov 17, 2026 Medicaid work-requirements enforcement delay -- not CHIP reporting. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-23 08:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still the only upcoming activity, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability, Nov 23, 2026 meeting",
+          "url": "https://app.leg.wa.gov/committeeschedules/Home/Documents/34306",
+          "method": "browser.search, agenda retrieved 2026-11-23 08:06 UTC",
+          "finding": "Meeting scheduled today Nov 23, 2026, 2:00 PM, Virtual (has not yet occurred at check time). Posted agenda/documents: Pew Charitable Trusts Year One Report recommendations and summary PPT, co-chair recommendations, committee discussion, next steps, public comment. No CHIP, HCA reporting, or allotment item or document. Non-material; re-check after the meeting only if a posted document carries CHIP figures (none on the agenda).",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain already-inventoried press plus two derivative repeats with no new document, calculation, or agency statement -- non-material: Sen. Jim McCune newsletter post on src.wastateleg.org repeating the $654M figure, and Apex News syndication (published 2026-11-21). No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-23T06:05:52-08:00",
+      "checked_at_utc": "2026-11-23T14:06-14:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-23 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-23 14:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (released Feb 5, 2026; Exhibit 33 FY2024, Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-23 14:06-14:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Latest HCA news item remains Nov 17, 2026 Medicaid work-requirements enforcement delay -- not CHIP reporting.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-23 14:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still the only upcoming activity. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability, Nov 23, 2026 meeting",
+          "url": "https://app.leg.wa.gov/committeeschedules/Home/Documents/34306",
+          "method": "browser.search, agenda retrieved 2026-11-23 14:06 UTC",
+          "finding": "Meeting today Nov 23, 2026, 2:00 PM, Virtual (has not yet occurred at 06:05 PT check time). Posted agenda/documents unchanged: Pew Charitable Trusts Year One Report recommendations and summary PPT, co-chair recommendations, committee discussion, next steps, public comment. No CHIP, HCA reporting, or allotment item or document.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee on Budget Transparency meeting Nov 23, 2026 2:00 PM -- re-check posted documents after the meeting for any CHIP figure (none on agenda)",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-23T12:05:52-08:00",
+      "checked_at_utc": "2026-11-23T20:06-20:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-23 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-23 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2305WA5021, 2405WA5021, 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-23 20:06-20:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2305 still only NEW $38,006,913 (4/21/2023) and -$38,006,913 (1/15/2025); 2405 net $263,590,840; 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-23 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed as only upcoming activity. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability, Nov 23, 2026 2:00 PM",
+          "url": "https://app.leg.wa.gov/committeeschedules/Home/Documents/34306",
+          "method": "browser.search, documents list crawled 2026-11-23",
+          "finding": "Agenda/documents for today's 2:00 PM virtual meeting: Pew Charitable Trusts Year One Report and Summary of Recommendations, co-chair recommendations, committee discussion, next steps, public comment. No CHIP, HCA reporting, or allotment item or document. Meeting had not yet occurred at check time (12:06 PM PT).",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Joint Legislative-Executive Committee Nov 23, 2026 2:00 PM meeting outcome / any documents posted after the meeting",
+        "Governor's 2027-29 budget proposal in December 2026 (announced by Dec 20) for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation",
+        "HCA PRR P000382-112326 substantive response (HCA estimate: on or before Jan 15, 2027)"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-23T18:05:52-08:00",
+      "checked_at_utc": "2026-11-24T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-24 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-24 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025, Feb 4, 2026). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-24 02:06-02:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-24 02:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted. Joint Legislative-Executive Committee on Budget Transparency meeting Nov 23, 2026 2:00 PM documents checked via committee schedules: agenda is Pew Charitable Trusts report recommendations, co-chair recommendations, discussion, next steps, public comment -- no CHIP item.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-24T00:05:52-08:00",
+      "checked_at_utc": "2026-11-24T08:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-24 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-24 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-24 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-24 08:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability, Nov 23, 2026 meeting",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/joint/jbtfs/",
+          "method": "browser.search",
+          "finding": "Nov 23, 2026 2:00 PM meeting occurred; posted documents located are Pew Charitable Trusts Year One Report / Co-Chair Assessment of Pew Recommendations (via committee schedules / Cannabis Observer mirrors). No CHIP, HCA reporting, or allotment document found.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation",
+        "HCA PRR P000382-112326 substantive response (HCA estimate: on or before Jan 15, 2027)"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-24T06:05:52-08:00",
+      "checked_at_utc": "2026-11-24T14:06-14:10Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-24 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-24 14:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open returned HTTP 405 for TAGGS; recovered via live browser task (browser.browse) which cleared a human-verification gate and read each page, 2026-11-24 14:06-14:10 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (single action 1/1/2025, listed as SUPPLEMENT FOR EXPANSION); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns 'Not Found / The award could not be found' -- no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open + browser.search, crawled 2026-11-24 14:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation",
+        "HCA PRR P000382-112326 substantive response (HCA estimate: on or before Jan 15, 2027)",
+        "OFM PRR F000315-112326 production (OFM estimate: Dec 18, 2026)"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-24T12:05:52-08:00",
+      "checked_at_utc": "2026-11-24T20:06-20:09Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-24 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-24 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open returned HTTP 405 for TAGGS; recovered via live browser task (browser.browse) which cleared a human-verification gate and read each page, 2026-11-24 20:07-20:09 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (single action 1/1/2025, SUPPLEMENT FOR EXPANSION); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns 'Not Found / The award could not be found' -- no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-24 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "Joint Legislative-Executive Committee on Budget Transparency and Fiscal Sustainability, Nov 23, 2026",
+          "url": "https://app.leg.wa.gov/committeeschedules/Home/Documents/34306",
+          "method": "browser.search + committee documents listing",
+          "finding": "Meeting occurred Nov 23, 2026 2:00 PM (was watch_next). Posted documents are Pew Charitable Trusts Year One Report, summary of recommendations, and co-chair discussion only. No CHIP, HCA reporting, or allotment content. Non-material; watch item cleared.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative social/syndication summaries with no new document, calculation, or agency statement. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-24T18:05:52-08:00",
+      "checked_at_utc": "2026-11-25T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-25 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-25 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025, Feb 2026). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-25 02:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/ and https://app.leg.wa.gov/committeeschedules/Home/Documents/34305",
+          "method": "browser.open, crawled 2026-11-25 02:06-02:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session agenda unchanged: Economic/review forecast update; Caseload forecast update; 2027 session budget preview; Budget drivers 10-year analysis; Climate Commitment Act finance update; H.R.1 food assistance. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted. Joint Legislative-Executive Committee on Budget Transparency Nov 23, 2026 meeting documents are Pew Charitable Trusts report/recommendations only, no CHIP item.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Apex News syndication, plus social derivatives. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-25T00:05:52-08:00",
+      "checked_at_utc": "2026-11-25T08:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-25 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-25 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025, Feb 2026). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-25 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-25 08:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative summaries. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-25T06:05:52-08:00",
+      "checked_at_utc": "2026-11-25T14:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-25 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-25 14:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025, Feb 2026). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-25 14:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-25 14:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press plus a derivative Apex News LatAm syndication (published 2026-11-23) repeating $654M with no new document, calculation, or agency statement -- non-material. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-25T12:05:52-08:00",
+      "checked_at_utc": "2026-11-25T20:06-20:16Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-25 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-25 20:06-20:07 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open returned 405; recovered via live browser task c413c1a6, 20:07-20:16 UTC, human-verification gates cleared",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025, SUPPLEMENT FOR EXPANSION); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns 'Not Found - The award could not be found.' No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-25 20:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication (Nov 23). No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face (not re-checked this run; 2505-2805 checked)",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-25T18:05:52-08:00",
+      "checked_at_utc": "2026-11-26T02:06-02:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-26 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-26 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-26 02:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025, SUPPLEMENT FOR EXPANSION); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award detail record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-26 02:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication (Nov 23). No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face (not re-checked this run; 2505-2805 checked)",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-26T00:05:52-08:00",
+      "checked_at_utc": "2026-11-26T08:06-08:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-26 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-26 08:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-26 08:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award detail record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-26 08:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication (Nov 23). No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face (not re-checked this run; 2505-2805 checked)",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-26T06:05:52-08:00",
+      "checked_at_utc": "2026-11-26T14:06-14:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-26 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-26 14:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-26 14:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award detail record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-26 14:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed, agenda unchanged in prior detailed check. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press and social derivatives. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face (not re-checked this run; 2505-2805 checked)",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-26T12:05:52-08:00",
+      "checked_at_utc": "2026-11-26T20:06-20:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-26 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-26 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-26 20:06-20:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-26 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed. No CHIP, HCA reporting, or allotment item added, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-26T18:05:52-08:00",
+      "checked_at_utc": "2026-11-27T02:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-27 02:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-27 02:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-27 02:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-27 02:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed. No CHIP, HCA reporting, or allotment item added, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on/before Jan 15, 2027; OFM PRR F000315-112326 estimated Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-27T00:05:52-08:00",
+      "checked_at_utc": "2026-11-27T08:06-08:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-27 08:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-27 08:06-08:07 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each award, crawled 2026-11-27 08:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-27 08:07 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed as only upcoming activity. No CHIP, HCA reporting, or allotment item, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, plus derivative Apex News syndication. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-27T06:05:52-08:00",
+      "checked_at_utc": "2026-11-27T14:06Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-27 14:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + Exhibit 33 page, crawled 2026-11-27 14:06 UTC",
+          "finding": "No new edition indicated; Exhibit 33/34 listings unchanged from February 2026 edition (Exhibit 33 FY2024, Exhibit 34 FYs 2023-2025). No Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-27 14:06 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-27 14:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed as sole upcoming activity. No CHIP, HCA reporting, or allotment item posted, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial, Apex News syndication (Nov 24). No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "HCA PRR P000382-112326 substantive response due on or before Jan 15, 2027; OFM PRR F000315-112326 due Dec 18, 2026",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    },
+    {
+      "checked_at_local": "2026-11-27T12:05:52-08:00",
+      "checked_at_utc": "2026-11-27T20:06-20:07Z",
+      "checks": [
+        {
+          "source": "Medicaid.gov CMS-21 Annual CHIP Expenditures Reports index",
+          "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/macbis-financial-medicaid-budget-expenditure-system-mbes/quarterly-chip-expenditures-report-cms-21/cms-21-annual-chip-expenditures-reports",
+          "method": "browser.open, crawled 2026-11-27 20:06 UTC",
+          "finding": "Index still lists reports through 2024 only. No FFY2025 or later report. No corrected FFY2020-2024 workbook indicated.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "MACPAC MACStats compiled / Exhibits 33 and 34",
+          "url": "https://www.macpac.gov/publication/macstats-compiled/",
+          "method": "browser.open + browser.search, crawled 2026-11-27 20:06 UTC",
+          "finding": "Most current edition remains February 2026 edition (Exhibit 33 dated Feb 4, 2026, FY2024; Exhibit 34 FYs 2023-2025). No new edition, no Exhibit 33 FY2025, no Exhibit 34 beyond FY2025.",
+          "gap_touched": "Gap 3 stands"
+        },
+        {
+          "source": "HHS TAGGS WA CHIP awards 2505WA5021, 2605WA5021, 2705WA5021, 2805WA5021",
+          "url_pattern": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=<AWARD>&arg_ProgOfficeCode=227",
+          "method": "browser.open each spot-checked award, crawled 2026-11-27 20:06-20:07 UTC",
+          "finding": "All unchanged vs sources.md Section A1: 2505 $135,543,946 (1/1/2025); 2605 NEW $143,360,177 (10/6/2025); 2705 NEW $132,985,207 (10/1/2026). 2805WA5021 returns no award record. No new actions.",
+          "gap_touched": "Gap 4 stands; verified allotment figures confirmed unchanged"
+        },
+        {
+          "source": "OFM Medical Assistance Expenditure Forecast page",
+          "url": "https://ofm.wa.gov/data-research/health-care/medical-assistance-expenditure-forecast/",
+          "method": "browser.open (cached crawl 2026-06-16, content matches prior)",
+          "finding": "Unchanged: charter/flow-chart/workgroup description only, forecast produced February and October, no forecast document or CHIP expenditure table posted.",
+          "gap_touched": "Gap 5 stands"
+        },
+        {
+          "source": "OFM News & Publications + November 2026 forecast release",
+          "url": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+          "method": "browser.search site:ofm.wa.gov",
+          "finding": "Latest remains Nov 16, 2026 November forecast release ($76.45B 2025-27, +$195M vs September). No newer OFM release, no CHIP/HCA underreporting mention.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "HCA news and posted documents (hca.wa.gov)",
+          "url": "https://www.hca.wa.gov/about-hca/apple-health-medicaid/news",
+          "method": "browser.search site:hca.wa.gov",
+          "finding": "No HCA news release or posted statement about CHIP reporting/underreporting found. Position remains only as emailed statements to reporters (Katie Pope) quoted in press.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "Senate Ways & Means committee materials, leg.wa.gov / app.leg.wa.gov",
+          "url": "https://leg.wa.gov/about-the-legislature/committees/senate/wm/",
+          "method": "browser.open, crawled 2026-11-27 20:06 UTC",
+          "finding": "Dec 7, 2026 4:00 PM work session still listed. No CHIP, HCA reporting, or allotment item on the committee page, no staff CHIP analysis posted.",
+          "gap_touched": "Gap 8 not moved"
+        },
+        {
+          "source": "ERFC forecast releases (erfc.wa.gov / OFM release)",
+          "url": "https://erfc.wa.gov/forecasts/revenue-forecast",
+          "method": "browser.search + browser.open via OFM release",
+          "finding": "Latest ERFC release remains November 16, 2026 forecast already inventoried. No CHIP/allotment content. No newer release.",
+          "gap_touched": "No gap moved"
+        },
+        {
+          "source": "October 28, 2026 Senate staff CHIP analysis becoming public",
+          "url": null,
+          "method": "browser.search for Oct 28 email, $654M, Senate staff",
+          "finding": "Still not publicly posted anywhere found. Public traces remain only already-inventoried press: Center Square/Brushwood, Axios via Muck Rack, Seattle Red, Post Millennial via newshangover. No leg.wa.gov, fiscal.wa.gov, OFM, HCA, or ERFC posting of email, calculation, or workpapers.",
+          "gap_touched": "Gap 8 stands"
+        }
+      ],
+      "downloads_added": [],
+      "gaps_status": {
+        "1_originally_filed_cms21_ffy2020_2025": "open, unchanged",
+        "2_jan2024_cms_communication": "open, unchanged",
+        "3_ffy2025_reported_expenditures": "open, unchanged - no CMS-21 FFY2025, no MACPAC Exhibit 33 FY2025",
+        "4_ffy2023_taggs_history": "open, unchanged - TAGGS 2305WA5021 still incomplete on its face",
+        "5_state_side_chip_actuals_by_sfy": "open, unchanged - MAEF workbooks still not posted",
+        "6_cms_repayment_determination": "open, unchanged - none found",
+        "7_hca_corrected_figures": "open, unchanged - none published found",
+        "8_oct28_2026_staff_email": "open, unchanged - still press-only"
+      },
+      "material_found": false,
+      "result": "no_material_change",
+      "sources_md_appended": false,
+      "watch_next": [
+        "CMS-21 FFY2025 annual report publication",
+        "MACPAC next MACStats edition (Exhibits 33 FY2025 / 34 beyond FY2025)",
+        "Any TAGGS supplement to 2505/2605/2705WA5021 or a new 2805WA5021",
+        "Senate Ways & Means Dec 7, 2026 work-session documents after posting (budget preview / forecast updates) for any CHIP figure",
+        "Governor's 2027-29 budget proposal in December 2026 for any CHIP allotment / $54M / $100M line",
+        "Any public posting of the Oct 28, 2026 staff email or its calculation"
+      ]
+    }
+  ]
+}

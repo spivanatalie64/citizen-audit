@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the Record -- Audit Them Externally (prototype)</title>
+<meta name="description" content="Prototype search frontend for the citizen audit: searches Washington state government sources through a local SearXNG instance. Not deployed.">
+<style>
+  /* Design language copied from the live audit site (site/index.html, v2):
+     same variables, serif, wrap width, double rules, chips and cards. */
+  :root {
+    --bg: #faf9f6;
+    --text: #1a1a1a;
+    --muted: #4a4a4a;
+    --accent: #7a1f1f;
+    --rule: #c9c4b8;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171410;
+      --text: #ece7dd;
+      --muted: #b3aa99;
+      --accent: #e08a8a;
+      --rule: #4a4438;
+      --card: #201c16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  header {
+    border-bottom: 3px double var(--rule);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0;
+    font-style: italic;
+  }
+  .status-line {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .status-line strong { color: var(--accent); }
+  h2 {
+    font-size: 1.5rem;
+    margin: 2.5rem 0 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 0 0 1rem; }
+  .chip {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 0.08rem 0.55rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .panel p:last-child { margin-bottom: 0; }
+
+  /* --- Search form --- */
+  .search-row { margin: 1rem 0 0.5rem; }
+  .search-row label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+  .search-flex { display: flex; gap: 0.6rem; }
+  #q {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--text);
+  }
+  #go {
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--bg);
+    cursor: pointer;
+  }
+  #go:disabled { opacity: 0.55; cursor: wait; }
+
+  fieldset.scope {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin: 1rem 0;
+    padding: 0.75rem 1rem 0.9rem;
+    background: var(--card);
+  }
+  fieldset.scope legend { font-weight: bold; padding: 0 0.4rem; }
+  .scope-options { display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem; }
+  .scope-options label { cursor: pointer; white-space: nowrap; }
+  .scope-options input { accent-color: var(--accent); }
+  .scope-note { font-size: 0.95rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+  #search-status { font-size: 0.95rem; color: var(--muted); min-height: 1.4em; margin: 0.3rem 0 0.6rem; }
+  #search-error { color: var(--accent); font-weight: bold; }
+
+  /* --- Results --- */
+  .result {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .result h3 { font-size: 1.15rem; margin: 0 0 0.3rem; line-height: 1.35; }
+  .result h3 a { color: var(--text); }
+  .result .r-url {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .result .r-snippet { margin: 0 0 0.5rem; font-size: 1rem; }
+  .result .r-meta { font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .result .chip { margin-right: 0.35rem; }
+  .pager { margin: 1.25rem 0; display: flex; gap: 0.6rem; align-items: center; }
+  .pager button {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pager button:disabled { opacity: 0.45; cursor: default; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 3px double var(--rule);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  footer p { margin-bottom: 0.6rem; }
+  .no-collect { font-weight: bold; color: var(--text); }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }
+    body { font-size: 1.05rem; }
+    .wrap { padding: 1.75rem 1rem 2.25rem; }
+    .search-flex { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Search the Record</h1>
+  <p class="subtitle">A prototype search for the citizen audit -- Washington state government sources, searched directly, plus the audit's own crawled index of agency documents.</p>
+  <p class="status-line"><strong>Prototype -- not deployed.</strong> This page talks to a SearXNG instance at a placeholder address (<code>http://localhost:8080</code>) that does not exist yet. See <code>PLAN.md</code> in this folder for the build plan. Searching will report an error until a backend is running.</p>
+</header>
+
+<main>
+
+<section aria-labelledby="search-heading">
+  <h2 id="search-heading">Search</h2>
+  <p>The government posts its record in a hundred separate places. This search pulls those places together: live results from the agencies' own sites, and the audit's locally crawled index of agency pages and PDFs -- including documents the big search engines index poorly or late.</p>
+
+  <form id="search-form" class="search-row" action="#" method="get">
+    <label for="q">Search Washington government sources</label>
+    <div class="search-flex">
+      <input type="search" id="q" name="q" placeholder="Try: CHIP allotment, expenditure forecast, CMS-21..." autocomplete="off" required>
+      <button type="submit" id="go">Search</button>
+    </div>
+
+    <fieldset class="scope">
+      <legend>Scope</legend>
+      <div class="scope-options" id="scope-options">
+        <label><input type="radio" name="scope" value="all" checked> All WA gov</label>
+        <label><input type="radio" name="scope" value="hca"> HCA</label>
+        <label><input type="radio" name="scope" value="ofm"> OFM</label>
+        <label><input type="radio" name="scope" value="leg"> Legislature</label>
+        <label><input type="radio" name="scope" value="federal"> Federal</label>
+      </div>
+      <p class="scope-note" id="scope-note"></p>
+    </fieldset>
+  </form>
+
+  <p id="search-status" aria-live="polite"></p>
+  <p id="search-error" role="alert" hidden></p>
+  <div id="search-warnings"></div>
+  <div id="results" aria-live="polite"></div>
+  <div class="pager" id="pager" hidden>
+    <button type="button" id="prev-page">&larr; Previous</button>
+    <span id="page-label"></span>
+    <button type="button" id="next-page">Next &rarr;</button>
+  </div>
+</section>
+
+<section aria-labelledby="how-heading">
+  <h2 id="how-heading">How this search works</h2>
+  <div class="panel">
+    <p><strong>Two sides, one box.</strong> A modified SearXNG instance answers every query two ways: it asks the public search engines, restricted to government domains, for live results -- and it asks the audit's own index, built by a targeted crawler that reads the agencies' sites and PDFs directly. Results say which side and which engine found them, and when the indexed copy was crawled.</p>
+    <p><strong>A finder, not evidence.</strong> Every result links to the document on the agency's own site. The copy there is the record; this search only helps you reach it.</p>
+  </div>
+  <p>Full architecture, crawler scope and politeness rules, hosting options, and phased build steps: <code>PLAN.md</code> in the <code>search-prototype</code> folder of the audit workspace. This prototype is static and is not connected to the live site.</p>
+</section>
+
+</main>
+
+<footer>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Prototype only -- the search backend described in the plan has not been built or deployed, and this page is not part of the live audit site.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Placeholder backend. In production this becomes the SearXNG instance
+     (or a thin filtering proxy in front of it) on the chosen host, e.g.
+     https://search.audit.nataliespiva.us/search -- see PLAN.md section 6. */
+  var SEARXNG_BASE = "http://localhost:8080/search";
+
+  /* Scope definitions. `sites` drives the live side: appended to the query
+     as a site: clause, AND used to filter returned results by host (the
+     site: operator is only a request to upstream engines -- filtering is
+     what guarantees the scope; PLAN.md section 3.2). `agency` names the
+     local-index facet the production backend will filter on. */
+  var SCOPES = {
+    all: {
+      label: "All WA gov",
+      sites: ["hca.wa.gov", "ofm.wa.gov", "fiscal.wa.gov", "sos.wa.gov",
+              "sao.wa.gov", "leg.wa.gov", "app.leg.wa.gov", "wa.gov",
+              "governor.wa.gov", "cfc.wa.gov", "atg.wa.gov", "dshs.wa.gov",
+              "doh.wa.gov"],
+      agency: null,
+      note: "All Washington state government sources in the audit's scope list."
+    },
+    hca: {
+      label: "HCA",
+      sites: ["hca.wa.gov"],
+      agency: "hca",
+      note: "The Health Care Authority only -- the agency in Case 1."
+    },
+    ofm: {
+      label: "OFM",
+      sites: ["ofm.wa.gov", "fiscal.wa.gov", "abr.ofm.wa.gov", "cfc.wa.gov"],
+      agency: "ofm",
+      note: "The Office of Financial Management, the state fiscal portal, the budget-request system, and the Caseload Forecast Council."
+    },
+    leg: {
+      label: "Legislature",
+      sites: ["leg.wa.gov", "app.leg.wa.gov", "fiscal.wa.gov"],
+      agency: "leg",
+      note: "The Legislature's sites and the legislative fiscal portal."
+    },
+    federal: {
+      label: "Federal",
+      sites: ["medicaid.gov", "cms.gov", "hhs.gov", "macpac.gov", "taggs.hhs.gov"],
+      agency: "federal",
+      note: "Federal sources for Washington programs: CMS / Medicaid.gov, HHS and its TAGGS grants ledger, and MACPAC."
+    }
+  };
+
+  var form = document.getElementById("search-form");
+  var input = document.getElementById("q");
+  var goBtn = document.getElementById("go");
+  var statusEl = document.getElementById("search-status");
+  var errorEl = document.getElementById("search-error");
+  var warningsEl = document.getElementById("search-warnings");
+  var resultsEl = document.getElementById("results");
+  var scopeNote = document.getElementById("scope-note");
+  var pager = document.getElementById("pager");
+  var prevBtn = document.getElementById("prev-page");
+  var nextBtn = document.getElementById("next-page");
+  var pageLabel = document.getElementById("page-label");
+
+  var state = { q: "", scope: "all", pageno: 1, lastCount: 0 };
+
+  function currentScope() {
+    var checked = form.querySelector('input[name="scope"]:checked');
+    return SCOPES[checked ? checked.value : "all"];
+  }
+
+  function updateScopeNote() {
+    scopeNote.textContent = currentScope().note;
+  }
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "scope") { updateScopeNote(); }
+  });
+  updateScopeNote();
+
+  function hostAllowed(url, sites) {
+    var host;
+    try { host = new URL(url).hostname.toLowerCase(); } catch (e) { return false; }
+    for (var i = 0; i < sites.length; i++) {
+      var s = sites[i];
+      if (host === s || host.slice(-(s.length + 1)) === "." + s) { return true; }
+    }
+    return false;
+  }
+
+  function siteClause(sites) {
+    if (!sites.length) { return ""; }
+    if (sites.length === 1) { return " site:" + sites[0]; }
+    return " (" + sites.map(function (s) { return "site:" + s; }).join(" OR ") + ")";
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+
+  function renderResults(data, scope) {
+    resultsEl.textContent = "";
+    warningsEl.textContent = "";
+
+    /* A degraded backend can return HTTP 200 with collapsed results --
+       surface unresponsive engines instead of calling it success. */
+    if (data.unresponsive_engines && data.unresponsive_engines.length) {
+      var warn = el("div", "panel");
+      var names = data.unresponsive_engines.map(function (pair) {
+        return Array.isArray(pair) ? pair.join(" -- ") : String(pair);
+      }).join("; ");
+      warn.appendChild(el("p", null,
+        "Some search engines did not answer, so these results may be incomplete: " + names));
+      warningsEl.appendChild(warn);
+    }
+
+    var all = Array.isArray(data.results) ? data.results : [];
+    var shown = all.filter(function (r) { return r && r.url && hostAllowed(r.url, scope.sites); });
+    state.lastCount = shown.length;
+
+    if (!all.length) {
+      statusEl.textContent = "No results for \u201C" + state.q + "\u201D in " + scope.label + ".";
+    } else if (!shown.length) {
+      statusEl.textContent = all.length + " result(s) came back, but none were on " +
+        scope.label + " domains, so none are shown. (Upstream engines do not always honour site: restrictions; out-of-scope results are filtered out here.)";
+    } else {
+      statusEl.textContent = "Showing " + shown.length + " result(s) on " + scope.label +
+        " domains for \u201C" + state.q + "\u201D" +
+        (all.length !== shown.length ? " (" + (all.length - shown.length) + " out-of-scope result(s) filtered out)" : "") +
+        " -- page " + state.pageno + ".";
+    }
+
+    shown.forEach(function (r) {
+      var card = el("article", "result");
+      var h = el("h3");
+      var a = el("a", null, r.title || r.url);
+      a.href = r.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      h.appendChild(a);
+      card.appendChild(h);
+      card.appendChild(el("p", "r-url", r.url));
+      if (r.content) { card.appendChild(el("p", "r-snippet", r.content)); }
+      var meta = el("p", "r-meta");
+      var engines = (r.engines && r.engines.length) ? r.engines.join(", ") : (r.engine || "");
+      if (engines) {
+        var chip = el("span", "chip", engines);
+        meta.appendChild(chip);
+      }
+      var host = "";
+      try { host = new URL(r.url).hostname; } catch (e) { /* keep empty */ }
+      var bits = [];
+      if (host) { bits.push(host); }
+      if (r.publishedDate) { bits.push("published " + String(r.publishedDate).slice(0, 10)); }
+      meta.appendChild(document.createTextNode(bits.join("  \u00B7  ")));
+      card.appendChild(meta);
+      resultsEl.appendChild(card);
+    });
+
+    pager.hidden = !(state.pageno > 1 || shown.length > 0);
+    prevBtn.disabled = state.pageno <= 1;
+    nextBtn.disabled = shown.length === 0;
+    pageLabel.textContent = "Page " + state.pageno;
+  }
+
+  function runSearch() {
+    var q = input.value.trim();
+    if (!q) { return; }
+    state.q = q;
+    var scope = currentScope();
+    var fullQuery = q + siteClause(scope.sites);
+
+    var url = SEARXNG_BASE +
+      "?q=" + encodeURIComponent(fullQuery) +
+      "&format=json" +
+      "&pageno=" + state.pageno +
+      "&language=en";
+
+    errorEl.hidden = true;
+    errorEl.textContent = "";
+    warningsEl.textContent = "";
+    resultsEl.textContent = "";
+    pager.hidden = true;
+    statusEl.textContent = "Searching " + scope.label + "...";
+    goBtn.disabled = true;
+
+    fetch(url, { headers: { "Accept": "application/json" } })
+      .then(function (resp) {
+        if (!resp.ok) {
+          throw new Error("The search backend answered HTTP " + resp.status +
+            ". If it answered 403, the JSON format is probably not enabled in its settings.yml (PLAN.md section 3.3).");
+        }
+        return resp.json();
+      })
+      .then(function (data) { renderResults(data, scope); })
+      .catch(function (err) {
+        statusEl.textContent = "";
+        errorEl.hidden = false;
+        errorEl.textContent = "Search did not run: " + err.message +
+          " This prototype expects a SearXNG instance at " + SEARXNG_BASE +
+          " -- no backend exists yet, so this error is expected until Phase 1 of the plan is built.";
+        pager.hidden = true;
+      })
+      .then(function () { goBtn.disabled = false; });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    state.pageno = 1;
+    runSearch();
+  });
+  prevBtn.addEventListener("click", function () {
+    if (state.pageno > 1) { state.pageno--; runSearch(); }
+  });
+  nextBtn.addEventListener("click", function () {
+    state.pageno++; runSearch();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+##### taggs-wa-chip-fy2020.html
+  Period: 10/01/2019 - 09/30/2020
+  IssueFY 2020 Subtotal $251,249,534
+  Action: 10/1/2019 NEW $251,249,534
+##### taggs-wa-chip-fy2021.html
+  Period: 10/01/2021 - 09/30/2022
+  IssueFY 2022 Subtotal $66,058
+  IssueFY 2021 Subtotal $247,638,759
+  Action: 2/3/2022 SUPPLEMENT FOR EXPANSION $66,058
+  Action: 10/1/2020 NEW $112,402,763
+  Action: 1/13/2021 SUPPLEMENT FOR EXPANSION $135,235,996
+##### taggs-wa-chip-fy2022.html
+  Period: 10/01/2021 - 09/30/2022
+  IssueFY 2023 Subtotal $1,044,574
+  IssueFY 2022 Subtotal $262,452,473
+  Action: 3/3/2023 SUPPLEMENT FOR EXPANSION $1,044,574
+  Action: 10/1/2021 NEW $262,382,482
+  Action: 4/21/2022 SUPPLEMENT FOR EXPANSION $69,991
+##### taggs-wa-chip-fy2023.html
+  Period: 10/01/2023 - 09/30/2025
+  IssueFY 2023 Subtotal $38,006,913
+  Action: 4/21/2023 NEW $38,006,913
+##### taggs-wa-chip-fy2024.html
+  Period: 10/01/2023 - 09/30/2025
+  IssueFY 2024 Subtotal $263,797,333
+  Action: 1/1/2024 NEW $263,599,200
+  Action: 9/6/2024 SUPPLEMENT FOR EXPANSION $705,393
+##### taggs-wa-chip-fy2025.html
+  Period: 10/01/2024 - 09/30/2026
+  IssueFY 2025 Subtotal $135,543,946
+  Action: 1/1/2025 SUPPLEMENT FOR EXPANSION $135,543,946
+##### taggs-wa-chip-fy2026.html
+  Period: 10/01/2025 - 09/30/2027
+  IssueFY 2026 Subtotal $143,360,177
+  Action: 10/6/2025 NEW $143,360,177
+##### taggs-wa-chip-fy2027.html
+  Period: 10/01/2026 - 09/30/2028
+  IssueFY 2027 Subtotal $132,985,207
+  Action: 10/1/2026 NEW $132,985,207
