@@ -311,6 +311,24 @@
     font-style: italic;
     color: var(--muted);
   }
+  .doc-ai-progress { text-align: center; padding: 0.3rem 0; }
+  .doc-ai-flag { display: block; margin: 0 auto 0.45rem; }
+  .doc-ai-progress-track {
+    height: 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .doc-ai-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .doc-ai-progress-label { margin-top: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+  .doc-ai-verified { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
 
   footer {
     margin-top: 3rem;
@@ -865,6 +883,88 @@
     if (askInput) { askInput.disabled = busy; }
   }
 
+  /* A small United States flag, drawn in the page as inline SVG -- no
+     external image, no emoji (the flag emoji does not render on Windows
+     browsers). Stripes, a blue canton with a simplified field of white
+     dots, and a thin border so it reads on light and dark backgrounds. */
+  var AI_FLAG_SVG = '<svg class="doc-ai-flag" width="24" height="13" viewBox="0 0 38 20" role="img" aria-label="Flag of the United States" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="ai-flag-stripes" width="38" height="3.08" patternUnits="userSpaceOnUse"><rect width="38" height="1.54" fill="#b22234"/></pattern><pattern id="ai-flag-stars" width="3.04" height="2.69" patternUnits="userSpaceOnUse"><circle cx="1.52" cy="1.35" r="0.72" fill="#ffffff"/></pattern></defs><rect width="38" height="20" fill="#ffffff"/><rect width="38" height="20" fill="url(#ai-flag-stripes)"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><rect width="15.2" height="10.77" fill="url(#ai-flag-stars)"/><rect x="0.4" y="0.4" width="37.2" height="19.2" fill="none" stroke="#7a7a7a" stroke-opacity="0.55"/></svg>';
+
+  /* Progress bar for AI requests. The stages name the real pipeline --
+     read, write, check, check again -- and advance on a timer while the
+     single request is in flight. The fill is capped below 100% until the
+     response actually arrives; only then does it complete and swap in
+     the answer. */
+  var AI_STAGES = [
+    { label: "Reading the document...", target: 22 },
+    { label: "Writing the answer...", target: 52 },
+    { label: "Checking the answer...", target: 76 },
+    { label: "Checking it again...", target: 92 }
+  ];
+  var progressTimer = null;
+  var progressFill = null;
+  var progressLabel = null;
+  var progressPct = 0;
+  var progressStarted = 0;
+
+  function stopProgress() {
+    if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+    progressFill = null;
+    progressLabel = null;
+  }
+
+  function startProgress(el) {
+    stopProgress();
+    el.hidden = false;
+    el.textContent = "";
+    var wrap = document.createElement("div");
+    wrap.className = "doc-ai-progress";
+    var flagHolder = document.createElement("div");
+    flagHolder.innerHTML = AI_FLAG_SVG;
+    wrap.appendChild(flagHolder);
+    var track = document.createElement("div");
+    track.className = "doc-ai-progress-track";
+    var fill = document.createElement("div");
+    fill.className = "doc-ai-progress-fill";
+    track.appendChild(fill);
+    wrap.appendChild(track);
+    var label = document.createElement("div");
+    label.className = "doc-ai-progress-label";
+    label.textContent = AI_STAGES[0].label;
+    wrap.appendChild(label);
+    el.appendChild(wrap);
+    progressFill = fill;
+    progressLabel = label;
+    progressPct = 0;
+    progressStarted = Date.now();
+    progressTimer = setInterval(function () {
+      var secs = (Date.now() - progressStarted) / 1000;
+      var stage = secs < 4 ? 0 : secs < 12 ? 1 : secs < 25 ? 2 : 3;
+      var target = AI_STAGES[stage].target;
+      progressPct = Math.min(target, progressPct + (target - progressPct) * 0.15 + 0.3);
+      if (progressPct > 92) { progressPct = 92; }
+      if (progressFill) { progressFill.style.width = progressPct + "%"; }
+      if (progressLabel) { progressLabel.textContent = AI_STAGES[stage].label; }
+    }, 200);
+  }
+
+  function finishProgress(done) {
+    if (!progressTimer) { done(); return; }
+    clearInterval(progressTimer);
+    progressTimer = null;
+    if (progressFill) { progressFill.style.width = "100%"; }
+    if (progressLabel) { progressLabel.textContent = "Done."; }
+    progressFill = null;
+    progressLabel = null;
+    setTimeout(done, 450);
+  }
+
+  function appendVerified(el) {
+    var line = document.createElement("div");
+    line.className = "doc-ai-verified";
+    line.textContent = "Checked against the documents before showing this.";
+    el.appendChild(line);
+  }
+
   function clearSources(box) {
     if (box) { box.hidden = true; box.textContent = ""; }
   }
@@ -896,6 +996,7 @@
   }
 
   function resetAi() {
+    stopProgress();
     if (aiResult) { aiResult.hidden = true; aiResult.textContent = ""; }
     if (askResult) { askResult.hidden = true; askResult.textContent = ""; }
     clearSources(aiSources);
@@ -905,10 +1006,9 @@
 
   function runAi(mode) {
     if (!currentDocPath || !aiResult) { return; }
-    aiResult.hidden = false;
-    aiResult.textContent = "Working on it...";
     clearSources(aiSources);
     setAiBusy(true);
+    startProgress(aiResult);
     fetch(AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -916,14 +1016,18 @@
     })
       .then(function (resp) { return resp.json(); })
       .then(function (data) {
-        if (data && data.text) {
-          aiResult.textContent = data.text;
-          renderSources(aiSources, data.sources);
-        } else {
-          aiResult.textContent = AI_UNAVAILABLE;
-        }
+        finishProgress(function () {
+          if (data && data.text) {
+            aiResult.textContent = data.text;
+            if (data.verified === true) { appendVerified(aiResult); }
+            renderSources(aiSources, data.sources);
+          } else {
+            aiResult.textContent = AI_UNAVAILABLE;
+          }
+        });
       })
       .catch(function () {
+        stopProgress();
         aiResult.textContent = AI_UNAVAILABLE;
       })
       .then(function () { setAiBusy(false); });
@@ -933,10 +1037,9 @@
     if (!askInput || !askResult) { return; }
     var question = askInput.value.trim();
     if (!question) { askInput.focus(); return; }
-    askResult.hidden = false;
-    askResult.textContent = "Working on it...";
     clearSources(askSources);
     setAiBusy(true);
+    startProgress(askResult);
     var body = { question: question };
     if (currentDocPath) { body.path = currentDocPath; }
     fetch(ASK_ENDPOINT, {
@@ -946,14 +1049,18 @@
     })
       .then(function (resp) { return resp.json(); })
       .then(function (data) {
-        if (data && data.text) {
-          askResult.textContent = data.text;
-          renderSources(askSources, data.sources);
-        } else {
-          askResult.textContent = AI_UNAVAILABLE;
-        }
+        finishProgress(function () {
+          if (data && data.text) {
+            askResult.textContent = data.text;
+            if (data.verified === true) { appendVerified(askResult); }
+            renderSources(askSources, data.sources);
+          } else {
+            askResult.textContent = AI_UNAVAILABLE;
+          }
+        });
       })
       .catch(function () {
+        stopProgress();
         askResult.textContent = AI_UNAVAILABLE;
       })
       .then(function () { setAiBusy(false); });
