@@ -283,6 +283,34 @@
     overflow-y: auto;
   }
   .doc-ai-result[hidden] { display: none; }
+  .doc-ask-row {
+    margin: 0.6rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .doc-ask-input {
+    font: inherit;
+    flex: 1 1 16rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--card);
+    color: inherit;
+  }
+  .doc-ask-input:disabled { opacity: 0.5; cursor: wait; }
+  .doc-ai-sources { margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .doc-ai-sources[hidden] { display: none; }
+  .doc-ai-sources-head { font-weight: bold; margin: 0 0 0.3rem; }
+  .doc-ai-source { margin: 0 0 0.5rem; }
+  .doc-ai-quote {
+    margin: 0.2rem 0 0;
+    padding: 0.3rem 0.8rem;
+    border-left: 3px solid var(--rule);
+    font-style: italic;
+    color: var(--muted);
+  }
 
   footer {
     margin-top: 3rem;
@@ -623,6 +651,14 @@
       <span class="doc-ai-note">Plain-English help with this document: a short summary, or the legalese translated into everyday language.</span>
     </div>
     <div id="doc-ai-result" class="doc-ai-result" hidden></div>
+    <div id="doc-ai-sources" class="doc-ai-sources" hidden></div>
+    <div class="doc-ask-row">
+      <input type="text" id="doc-ask-input" class="doc-ask-input" placeholder="Ask a question about these documents..." aria-label="Ask a question about these documents">
+      <button type="button" id="doc-ask-btn" class="doc-ai-btn">Ask</button>
+      <span class="doc-ai-note">Answers come from the documents on this shelf, with the exact words quoted and linked to the file they came from.</span>
+    </div>
+    <div id="doc-ask-result" class="doc-ai-result" hidden></div>
+    <div id="doc-ask-sources" class="doc-ai-sources" hidden></div>
     <p class="doc-viewer-fallback">If the reader cannot load the file, <a id="doc-viewer-direct" href="#" target="_blank" rel="noopener">open it directly from the repository</a>.</p>
   </div>
 </div>
@@ -806,25 +842,73 @@
     });
   }
 
-  /* --- AI plain-English help: summary, and legalese translated to everyday English.
+  /* --- AI plain-English help: summary, legalese translated to everyday English,
+         and questions answered from the shelf itself. Every answer carries the
+         exact words it relied on, quoted and linked to their file.
          Talks to a server-side proxy; no key lives in this page. --- */
   var AI_ENDPOINT = "https://track.acreetionos.org/ai/explain";
+  var ASK_ENDPOINT = "https://track.acreetionos.org/ai/ask";
+  var AI_UNAVAILABLE = "The explanation service is not available yet. The document itself is above.";
   var aiSummaryBtn = document.getElementById("doc-ai-summary");
   var aiTranslateBtn = document.getElementById("doc-ai-translate");
   var aiResult = document.getElementById("doc-ai-result");
+  var aiSources = document.getElementById("doc-ai-sources");
+  var askInput = document.getElementById("doc-ask-input");
+  var askBtn = document.getElementById("doc-ask-btn");
+  var askResult = document.getElementById("doc-ask-result");
+  var askSources = document.getElementById("doc-ask-sources");
+
+  function setAiBusy(busy) {
+    if (aiSummaryBtn) { aiSummaryBtn.disabled = busy; }
+    if (aiTranslateBtn) { aiTranslateBtn.disabled = busy; }
+    if (askBtn) { askBtn.disabled = busy; }
+    if (askInput) { askInput.disabled = busy; }
+  }
+
+  function clearSources(box) {
+    if (box) { box.hidden = true; box.textContent = ""; }
+  }
+
+  function renderSources(box, sources) {
+    if (!box) { return; }
+    box.textContent = "";
+    if (!sources || !sources.length) { box.hidden = true; return; }
+    var head = document.createElement("p");
+    head.className = "doc-ai-sources-head";
+    head.textContent = "Sources -- the exact words, from the files:";
+    box.appendChild(head);
+    for (var i = 0; i < sources.length; i++) {
+      var wrap = document.createElement("div");
+      wrap.className = "doc-ai-source";
+      var link = document.createElement("a");
+      link.href = sources[i].url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = sources[i].path;
+      wrap.appendChild(link);
+      var quote = document.createElement("blockquote");
+      quote.className = "doc-ai-quote";
+      quote.textContent = "\u201C" + sources[i].quote + "\u201D";
+      wrap.appendChild(quote);
+      box.appendChild(wrap);
+    }
+    box.hidden = false;
+  }
 
   function resetAi() {
     if (aiResult) { aiResult.hidden = true; aiResult.textContent = ""; }
-    if (aiSummaryBtn) { aiSummaryBtn.disabled = false; }
-    if (aiTranslateBtn) { aiTranslateBtn.disabled = false; }
+    if (askResult) { askResult.hidden = true; askResult.textContent = ""; }
+    clearSources(aiSources);
+    clearSources(askSources);
+    setAiBusy(false);
   }
 
   function runAi(mode) {
     if (!currentDocPath || !aiResult) { return; }
     aiResult.hidden = false;
     aiResult.textContent = "Working on it...";
-    if (aiSummaryBtn) { aiSummaryBtn.disabled = true; }
-    if (aiTranslateBtn) { aiTranslateBtn.disabled = true; }
+    clearSources(aiSources);
+    setAiBusy(true);
     fetch(AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -834,17 +918,45 @@
       .then(function (data) {
         if (data && data.text) {
           aiResult.textContent = data.text;
+          renderSources(aiSources, data.sources);
         } else {
-          aiResult.textContent = "The explanation service is not available yet. The document itself is above.";
+          aiResult.textContent = AI_UNAVAILABLE;
         }
       })
       .catch(function () {
-        aiResult.textContent = "The explanation service is not available yet. The document itself is above.";
+        aiResult.textContent = AI_UNAVAILABLE;
       })
-      .then(function () {
-        if (aiSummaryBtn) { aiSummaryBtn.disabled = false; }
-        if (aiTranslateBtn) { aiTranslateBtn.disabled = false; }
-      });
+      .then(function () { setAiBusy(false); });
+  }
+
+  function runAsk() {
+    if (!askInput || !askResult) { return; }
+    var question = askInput.value.trim();
+    if (!question) { askInput.focus(); return; }
+    askResult.hidden = false;
+    askResult.textContent = "Working on it...";
+    clearSources(askSources);
+    setAiBusy(true);
+    var body = { question: question };
+    if (currentDocPath) { body.path = currentDocPath; }
+    fetch(ASK_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        if (data && data.text) {
+          askResult.textContent = data.text;
+          renderSources(askSources, data.sources);
+        } else {
+          askResult.textContent = AI_UNAVAILABLE;
+        }
+      })
+      .catch(function () {
+        askResult.textContent = AI_UNAVAILABLE;
+      })
+      .then(function () { setAiBusy(false); });
   }
 
   if (aiSummaryBtn) {
@@ -852,6 +964,14 @@
   }
   if (aiTranslateBtn) {
     aiTranslateBtn.addEventListener("click", function () { runAi("translate"); });
+  }
+  if (askBtn) {
+    askBtn.addEventListener("click", runAsk);
+  }
+  if (askInput) {
+    askInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") { event.preventDefault(); runAsk(); }
+    });
   }
 })();
 </script>
