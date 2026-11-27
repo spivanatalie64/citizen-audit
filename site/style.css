@@ -1,0 +1,383 @@
+  :root {
+    --bg: #faf9f6;
+    --text: #1a1a1a;
+    --muted: #4a4a4a;
+    --accent: #7a1f1f;
+    --rule: #c9c4b8;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171410;
+      --text: #ece7dd;
+      --muted: #b3aa99;
+      --accent: #e08a8a;
+      --rule: #4a4438;
+      --card: #201c16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    /* Long unbroken strings (the repository URL, file paths) must wrap
+       instead of forcing sideways scroll on a narrow screen. This only
+       changes rendering where a word would otherwise overflow, so the
+       desktop layout is untouched. */
+    overflow-wrap: break-word;
+  }
+  .wrap {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  header {
+    border-bottom: 3px double var(--rule);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0;
+    font-style: italic;
+  }
+  .status-line {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .status-line strong { color: var(--accent); }
+  h2 {
+    font-size: 1.5rem;
+    margin: 2.5rem 0 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+  p { margin: 0 0 1rem; }
+  ol, ul { margin: 0 0 1rem; padding-left: 1.6rem; }
+  li { margin-bottom: 0.9rem; }
+  li strong { display: inline; }
+  .hard-number { color: var(--accent); font-weight: bold; }
+
+  /* --- The system diagram --- */
+  .system-scroll { overflow-x: auto; margin: 1rem 0 0.5rem; }
+  svg.diagram { width: 100%; height: auto; min-width: 580px; display: block; }
+  svg.diagram .col-label {
+    font-size: 11px; letter-spacing: 0.14em; fill: var(--muted);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  svg.diagram .flow { fill: none; stroke: #8a8578; stroke-width: 1.5; }
+  svg.diagram .flow-label {
+    font-size: 11.5px; font-style: italic; fill: var(--muted);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  svg.diagram .node { cursor: pointer; }
+  svg.diagram .node rect {
+    fill: var(--card); stroke: var(--rule); stroke-width: 1.5;
+  }
+  svg.diagram .node:hover rect,
+  svg.diagram .node:focus rect { stroke: var(--accent); stroke-width: 2.5; }
+  svg.diagram .node.selected rect { stroke: var(--accent); stroke-width: 3; }
+  svg.diagram .node text {
+    fill: var(--text); pointer-events: none;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  svg.diagram .node .n-title { font-size: 15px; font-weight: bold; }
+  svg.diagram .node .n-sub { font-size: 11.5px; fill: var(--muted); }
+  .node-panel {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .node-panel h3 { margin: 0 0 0.4rem; }
+  .node-panel p { margin: 0; }
+  .node-guide { font-size: 1rem; }
+  .node-guide li { margin-bottom: 0.45rem; }
+
+  /* --- Cases, gaps, requests --- */
+  details.case-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  details.case-card summary {
+    cursor: pointer;
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.35;
+  }
+  details.case-card summary .chip { vertical-align: middle; margin-left: 0.4rem; }
+  .chip {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 0.08rem 0.55rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .gap-list { list-style: none; padding-left: 0; }
+  .gap-list li {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.7rem;
+  }
+  .gap-list li:first-child { border-top: none; padding-top: 0; }
+  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .req-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1rem 1.25rem;
+  }
+  .req-card h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .req-card p { margin: 0 0 0.6rem; font-size: 1rem; }
+  .req-card p:last-child { margin-bottom: 0; }
+  @media (max-width: 620px) { .req-grid { grid-template-columns: 1fr; } }
+
+  /* --- Tables --- */
+  .table-scroll { overflow-x: auto; margin: 0.5rem 0 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  th, td {
+    text-align: left;
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.cut td { color: var(--accent); font-weight: bold; }
+
+  /* --- Document search --- */
+  .doc-search-row { margin: 1rem 0 0.5rem; }
+  .doc-search-row label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+  #doc-search {
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--text);
+  }
+  #doc-count { font-size: 0.95rem; color: var(--muted); min-height: 1.4em; margin: 0.3rem 0 0.6rem; }
+  #doc-none { color: var(--accent); font-weight: bold; }
+
+  /* --- Document shelf file links --- */
+  .doc-files { display: block; margin-top: 0.45rem; }
+  .doc-read, .doc-dl {
+    display: inline-block;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 0.18rem 0.7rem;
+    margin: 0 0.4rem 0.4rem 0;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .doc-read:hover, .doc-dl:hover, .doc-read:focus, .doc-dl:focus {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* --- Document reader overlay --- */
+  .doc-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 50;
+    padding: 1rem;
+  }
+  .doc-viewer[hidden] { display: none; }
+  .doc-viewer-box {
+    background: var(--bg);
+    color: var(--text);
+    max-width: 70rem;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    /* When the AI result, sources, and ask panels stack up, the box
+       scrolls internally instead of spilling out of the fixed overlay --
+       decisive on a short phone screen; on desktop the content fits and
+       nothing changes. */
+    overflow-y: auto;
+  }
+  .doc-viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .doc-viewer-head h3 { margin: 0; font-size: 1.15rem; }
+  .doc-viewer-close {
+    font: inherit;
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .doc-viewer-close:hover, .doc-viewer-close:focus {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .doc-viewer-status { color: var(--muted); min-height: 1.4em; margin: 0.4rem 0; }
+  #doc-viewer-frame {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+  }
+  .doc-viewer-fallback { margin: 0.6rem 0 0; font-size: 0.95rem; }
+  .doc-ai-row {
+    margin: 0.6rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .doc-ai-btn {
+    font: inherit;
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .doc-ai-btn:hover, .doc-ai-btn:focus { background: var(--accent); color: var(--bg); }
+  .doc-ai-btn:disabled { opacity: 0.5; cursor: wait; }
+  .doc-ai-note { font-size: 0.9rem; color: var(--muted); }
+  .doc-ai-result {
+    margin: 0.6rem 0 0;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    padding: 0.75rem 1rem;
+    white-space: pre-wrap;
+    max-height: 40%;
+    overflow-y: auto;
+  }
+  .doc-ai-result[hidden] { display: none; }
+  .doc-ask-row {
+    margin: 0.6rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .doc-ask-input {
+    font: inherit;
+    flex: 1 1 16rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--card);
+    color: inherit;
+  }
+  .doc-ask-input:disabled { opacity: 0.5; cursor: wait; }
+  .doc-ai-sources { margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .doc-ai-sources[hidden] { display: none; }
+  .doc-ai-sources-head { font-weight: bold; margin: 0 0 0.3rem; }
+  .doc-ai-source { margin: 0 0 0.5rem; }
+  .doc-ai-quote {
+    margin: 0.2rem 0 0;
+    padding: 0.3rem 0.8rem;
+    border-left: 3px solid var(--rule);
+    font-style: italic;
+    color: var(--muted);
+  }
+  .doc-ai-progress { text-align: center; padding: 0.3rem 0; }
+  .doc-ai-flag { display: block; margin: 0 auto 0.45rem; }
+  .doc-ai-progress-track {
+    height: 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .doc-ai-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .doc-ai-progress-label { margin-top: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+  .doc-ai-verified { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 3px double var(--rule);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  footer p { margin-bottom: 0.6rem; }
+  .no-collect { font-weight: bold; color: var(--text); }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }
+    body { font-size: 1.05rem; }
+    .wrap { padding: 1.75rem 1rem 2.25rem; }
+  }
+
+  /* --- Small screens: every feature stays, sized for thumbs ---
+     Nothing is hidden or cut below this line. The diagram scales to fit
+     the screen whole (its parts stay tappable, and the panel and the
+     text guide under it carry the words at full size), the reader goes
+     nearly full-bleed with a floor under the document pane, and every
+     button grows to a comfortable tap height. */
+  @media (max-width: 620px) {
+    h2 { font-size: 1.35rem; }
+    details.case-card, .node-panel { padding: 0.9rem 1rem; }
+    svg.diagram { min-width: 0; }
+    .system-scroll { overflow-x: visible; }
+    .doc-read, .doc-dl { padding: 0.55rem 0.85rem; }
+    .site-nav a { padding: 0.55rem 0.85rem; }
+    .doc-viewer { padding: 0.5rem; }
+    .doc-viewer-box { padding: 0.75rem; }
+    #doc-viewer-frame { min-height: 36vh; }
+    .doc-viewer-close, .doc-ai-btn { padding: 0.55rem 1rem; }
+    .doc-ask-input { flex-basis: 9rem; padding: 0.5rem 0.8rem; }
+  }
+  /* --- Site navigation: one shared masthead on every page --- */
+  .site-title { font-size: 1.7rem; font-weight: bold; margin: 0; letter-spacing: -0.01em; }
+  .site-title a { color: inherit; text-decoration: none; }
+  .site-nav { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .site-nav a {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 0.18rem 0.7rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .site-nav a:hover, .site-nav a:focus { background: var(--accent); color: var(--bg); }
+  .site-nav a[aria-current="page"] { background: var(--accent); color: var(--bg); font-weight: bold; }
+

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The System -- Audit Them Externally</title>
+<meta name="description" content="An unofficial, citizen-run audit of the Washington State Health Care Authority's CHIP reporting -- coordinated by Natalie Cole-Clift Spiva, acting as proxy.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="site-title"><a href="/">Audit Them Externally</a></p>
+  <nav class="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/system.html" aria-current="page">The System</a>
+    <a href="/case-1.html">Case 1</a>
+    <a href="/documents.html">Documents</a>
+    <a href="/requests.html">Records Requests</a>
+    <a href="/corrections.html">Corrections</a>
+  </nav>
+</header>
+
+<main>
+<section aria-labelledby="system">
+  <h1 id="system">The system</h1>
+  <p>The audit runs as one connected workflow. Public sources feed a standing watch; the watch feeds the case files; the case files are verified against their source documents; verified findings are published here, in full. When a needed document exists but is not posted anywhere, the loop at the bottom sends a records request out to the agency that holds it -- and whatever comes back, including a refusal, re-enters the same pipeline. Click any part of the diagram to see what it does and where it stands.</p>
+
+  <div class="system-scroll">
+  <svg class="diagram" viewBox="0 0 760 515" role="group" aria-label="Flow diagram of the audit system. Each part is a button that shows its description below the diagram.">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8a8578"></path>
+      </marker>
+    </defs>
+
+    <text class="col-label" x="92" y="20" text-anchor="middle">PUBLIC SOURCES</text>
+    <text class="col-label" x="490" y="20" text-anchor="middle">THE PIPELINE</text>
+
+    <!-- flows: sources into the standing watch -->
+    <path class="flow" marker-end="url(#arrow)" d="M174,53 C 205,53 220,91 248,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M174,107 C 205,107 220,91 248,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M174,161 C 205,161 220,91 248,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M174,215 C 205,215 220,91 248,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M174,269 C 205,269 220,91 248,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M174,323 C 205,323 220,91 248,91"></path>
+    <!-- flows: pipeline -->
+    <path class="flow" marker-end="url(#arrow)" d="M448,91 L508,91"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M620,122 L620,192"></path>
+    <path class="flow" marker-end="url(#arrow)" d="M512,227 L452,227"></path>
+    <!-- flows: publication down to records requests -->
+    <path class="flow" marker-end="url(#arrow)" d="M350,258 L350,356"></path>
+    <text class="flow-label" x="362" y="310">gaps become requests</text>
+    <!-- flows: the PRA / FOIA loop along the bottom -->
+    <path class="flow" marker-end="url(#arrow)" d="M330,422 L330,452 L120,452 L120,350"></path>
+    <text class="flow-label" x="225" y="445" text-anchor="middle">requests go out -- PRA / FOIA</text>
+    <path class="flow" marker-end="url(#arrow)" d="M70,346 L70,492 L370,492 L370,426"></path>
+    <text class="flow-label" x="220" y="485" text-anchor="middle">responses, delays, and denials come back</text>
+
+    <!-- source nodes -->
+    <g class="node" data-node="cms" tabindex="0" role="button" aria-pressed="false" aria-label="CMS and Medicaid.gov -- show what this part does">
+      <rect x="10" y="30" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="59" text-anchor="middle">CMS / Medicaid.gov</text>
+    </g>
+    <g class="node" data-node="macpac" tabindex="0" role="button" aria-pressed="false" aria-label="MACPAC -- show what this part does">
+      <rect x="10" y="84" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="113" text-anchor="middle">MACPAC</text>
+    </g>
+    <g class="node" data-node="taggs" tabindex="0" role="button" aria-pressed="false" aria-label="HHS TAGGS -- show what this part does">
+      <rect x="10" y="138" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="167" text-anchor="middle">HHS TAGGS</text>
+    </g>
+    <g class="node" data-node="ofm" tabindex="0" role="button" aria-pressed="false" aria-label="OFM -- show what this part does">
+      <rect x="10" y="192" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="221" text-anchor="middle">OFM</text>
+    </g>
+    <g class="node" data-node="hca" tabindex="0" role="button" aria-pressed="false" aria-label="HCA -- show what this part does">
+      <rect x="10" y="246" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="275" text-anchor="middle">HCA</text>
+    </g>
+    <g class="node" data-node="legislature" tabindex="0" role="button" aria-pressed="false" aria-label="The Legislature -- show what this part does">
+      <rect x="10" y="300" width="164" height="46" rx="8"></rect>
+      <text class="n-title" x="92" y="329" text-anchor="middle">The Legislature</text>
+    </g>
+
+    <!-- pipeline nodes -->
+    <g class="node selected" data-node="watch" tabindex="0" role="button" aria-pressed="true" aria-label="Standing watch -- show what this part does">
+      <rect x="252" y="60" width="196" height="62" rx="8"></rect>
+      <text class="n-title" x="350" y="89" text-anchor="middle">Standing watch</text>
+      <text class="n-sub" x="350" y="108" text-anchor="middle">pulls every 6 hours</text>
+    </g>
+    <g class="node" data-node="casefiles" tabindex="0" role="button" aria-pressed="false" aria-label="Case files -- show what this part does">
+      <rect x="512" y="60" width="216" height="62" rx="8"></rect>
+      <text class="n-title" x="620" y="89" text-anchor="middle">Case files</text>
+      <text class="n-sub" x="620" y="108" text-anchor="middle">sorted and assembled</text>
+    </g>
+    <g class="node" data-node="verification" tabindex="0" role="button" aria-pressed="false" aria-label="Verification -- show what this part does">
+      <rect x="512" y="196" width="216" height="62" rx="8"></rect>
+      <text class="n-title" x="620" y="225" text-anchor="middle">Verification</text>
+      <text class="n-sub" x="620" y="244" text-anchor="middle">checked against source documents</text>
+    </g>
+    <g class="node" data-node="publication" tabindex="0" role="button" aria-pressed="false" aria-label="Publication -- show what this part does">
+      <rect x="252" y="196" width="196" height="62" rx="8"></rect>
+      <text class="n-title" x="350" y="225" text-anchor="middle">Publication</text>
+      <text class="n-sub" x="350" y="244" text-anchor="middle">this site -- documents in full</text>
+    </g>
+    <g class="node" data-node="requests" tabindex="0" role="button" aria-pressed="false" aria-label="Records requests -- show what this part does">
+      <rect x="252" y="360" width="196" height="62" rx="8"></rect>
+      <text class="n-title" x="350" y="389" text-anchor="middle">Records requests</text>
+      <text class="n-sub" x="350" y="408" text-anchor="middle">the PRA / FOIA loop</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="node-panel" id="node-panel" aria-live="polite">
+    <h3 id="np-title">Standing watch</h3>
+    <p id="np-body">The audit does not sleep. Every six hours, the places where the record is posted are checked again -- the federal report indexes, new MACPAC editions, TAGGS award actions, OFM and HCA postings, legislative materials -- and anything new is pulled into the case files. <strong>Status: running.</strong> Case 1's sources are re-checked on that cycle, so a document the audit is waiting on -- the FFY2025 CMS-21 report, for one -- is caught when it appears, and the gap it closes is marked closed here.</p>
+  </div>
+
+  <h3>What each part does</h3>
+  <ul class="node-guide">
+    <li><strong>CMS / Medicaid.gov</strong> -- the federal agency that runs CHIP; source of the CMS-21 expenditure reports and of any determination on repayment.</li>
+    <li><strong>MACPAC</strong> -- republishes the federal numbers as Exhibit 34 (allotments) and Exhibit 33 (reported spending).</li>
+    <li><strong>HHS TAGGS</strong> -- the federal grants ledger: every Washington CHIP award action, with dates and exact dollars.</li>
+    <li><strong>OFM</strong> -- the Governor's budget office; produces the expenditure forecast every February and October, and does not post it.</li>
+    <li><strong>HCA</strong> -- the agency under audit; filed the CHIP reports and received the January 2024 warning.</li>
+    <li><strong>The Legislature</strong> -- Senate and House fiscal staff; source of the October 28, 2026 staff email behind the $654 million figure.</li>
+    <li><strong>Standing watch</strong> -- re-checks every posting place every six hours and pulls in anything new.</li>
+    <li><strong>Case files</strong> -- the sorted, assembled record: every document logged with its source, its date, and the figures taken from it.</li>
+    <li><strong>Verification</strong> -- every figure checked against the document it came from; where two primary sources exist, they must agree.</li>
+    <li><strong>Publication</strong> -- this site: findings and public copies of the documents, corrected in the open.</li>
+    <li><strong>Records requests</strong> -- Public Records Act and FOIA requests for documents that exist but are not posted; every answer, delay, and denial is logged.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How it works, exactly</h2>
+  <ol>
+    <li><strong>Money, handled in the open.</strong> The costs are small by design -- public-records fees and this site's domain. Any money collected is held with published accounts, spent only on records fees and site costs, and every receipt is published here. One conflict-of-interest rule: nobody involved holds Washington state contracts.</li>
+    <li><strong>Publish the method first.</strong> Before any numbers go up, this site posts exactly how the work is done -- what is compared, what counts as a discrepancy, how figures get checked -- so the method can be criticized before the results exist.</li>
+    <li><strong>Assemble the two sets of numbers</strong> (see the sources section below).</li>
+    <li><strong>Reconcile.</strong> What the state reported is lined up against what the state actually spent, period by period across 2020-2025. Every discrepancy found is classified and quantified.</li>
+    <li><strong>Follow the paper trail.</strong> Public records requests go in for the January 2024 CMS warning: who received it, who read it, what was decided, and why budget writers were not told. Every request, every response, every delay, and every denial is logged publicly on this site as it happens.</li>
+    <li><strong>AI does the reading, the proxy does the assembling, and the public does the verifying.</strong> AI tools sort records, extract figures, and flag discrepancies. Nothing is published on a flag alone: every figure is published together with a public copy of the source document it came from, so any reader can re-check it in one click. Nothing is signed, because nothing here is official -- the copies are the credential.</li>
+    <li><strong>Publish everything.</strong> Findings, methods, working papers, and the underlying documents themselves go on this site, free, the same day they are delivered to the State Auditor, the legislature, and the press.</li>
+    <li><strong>Correct in the open.</strong> If a figure on this site turns out to be wrong, it is fixed publicly, with the change and the reason recorded in a <a href="/corrections.html">corrections log</a>. No silent edits.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="sources">
+  <h2 id="sources">Where the information comes from</h2>
+  <ul>
+    <li><strong>What the state reported:</strong> the financial reports the Health Care Authority files with the federal Centers for Medicare &amp; Medicaid Services for the CHIP program. These are federal filings.</li>
+    <li><strong>What the state actually spent:</strong> Washington's own public fiscal records -- the state accounting data published at fiscal.wa.gov, Office of Financial Management budget documents, and legislative fiscal reports.</li>
+    <li><strong>The allotment math:</strong> the federal CHIP allotment figures CMS publishes for each state, which are calculated from reported spending.</li>
+    <li><strong>The paper trail:</strong> records requested under Washington's Public Records Act (RCW 42.56) from the Health Care Authority, the Office of Financial Management, and the Governor's office.</li>
+    <li><strong>The figures on this page:</strong> drawn from the Health Care Authority's public admissions as reported by Axios Seattle and The Center Square in November 2026, Senate Ways &amp; Means staff estimates, and statements from the Office of Financial Management. Where a number is a projection rather than a documented amount -- the $654 million -- this site says so, and gives the documented component (roughly $100 million) alongside it.</li>
+    <li><strong>What cannot be obtained:</strong> records the law exempts from disclosure, and anything that was never written down. Every denied request is listed here with the exemption claimed, so the gaps in the record are as public as the record itself.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="limits">
+  <h2 id="limits">The honest limits</h2>
+  <p>This is unofficial. Its findings carry no legal authority and compel nothing; they persuade only as far as the evidence carries them. It has no subpoena power and cannot compel anyone to sit for an interview. It uses only records the public can obtain -- if a record is not public, it is not used, and the gap is listed here, so the holes in the record are as public as the record itself. This site can only post what is already public or what an agency releases; it cannot compel production -- which is exactly why the records requests are filed, and why every answer, delay, and denial is logged here.</p>
+  <p>The costs are small by design: public-records fees and a few dollars a year for this site's domain, and every receipt is published here.</p>
+</section>
+</main>
+
+<footer>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- Node diagram: click a part, read what it does --- */
+  var NODE_INFO = {
+    cms: {
+      title: "CMS / Medicaid.gov",
+      body: "The federal agency that runs CHIP. It publishes the CMS-21 annual expenditure reports -- the workbooks that hold what Washington reported, year by year -- and it is the only source that can say whether a repayment has been determined. Status: CMS-21 reports are held through FFY2024; the FFY2025 report is not yet published. A FOIA request for the January 2024 notification and any repayment determination is prepared."
+    },
+    macpac: {
+      title: "MACPAC",
+      body: "The federal advisory commission whose MACStats data books republish the federal numbers in checkable form: Exhibit 34 for allotments, Exhibit 33 for reported spending. Status: four editions of Exhibit 34 and four years of Exhibit 33 are held. Where MACPAC overlaps TAGGS and the CMS-21 workbooks, the figures agree."
+    },
+    taggs: {
+      title: "HHS TAGGS",
+      body: "The federal grants ledger at the Department of Health and Human Services. Every award action on Washington's CHIP grants -- new awards and supplements, each with a date and an exact dollar amount. Status: award pages are held for all eight years, FFY2020 through FFY2027. The FFY2023 page is incomplete, so that year's allotment rests on MACPAC alone (gap 4)."
+    },
+    ofm: {
+      title: "OFM",
+      body: "The Office of Financial Management -- the Governor's budget office. It coordinates the Medical Assistance Expenditure Forecast, produced every February and October, which is the state's own medical-spending series. Status: OFM's forecast page and process documents are held; the forecast workbooks themselves have never been posted anywhere, and are asked for in the OFM records request (gap 5)."
+    },
+    hca: {
+      title: "HCA",
+      body: "The Health Care Authority -- the agency under audit. It filed the CHIP reports that understated Washington's spending, received the CMS warning in January 2024, and admitted the underreporting in November 2026. Status: its public admissions are on the record. Its as-filed reports, its responses to CMS, and its internal workpapers are the subject of the request being filed through its disclosure portal (gaps 1, 2, and 7)."
+    },
+    legislature: {
+      title: "The Legislature",
+      body: "Senate and House fiscal staff, and the committees they serve. A nonpartisan Senate staff email dated October 28, 2026 produced the $654 million figure and surfaced the problem to budget writers. Status: the Senate-side record has been pulled together from public postings instead of the records center. The email and its calculation are posted nowhere the public can reach (gap 8)."
+    },
+    watch: {
+      title: "Standing watch",
+      body: "The audit does not sleep. Every six hours, the places where the record is posted are checked again -- the federal report indexes, new MACPAC editions, TAGGS award actions, OFM and HCA postings, legislative materials -- and anything new is pulled into the case files. Status: running. Case 1's sources are re-checked on that cycle, so a document the audit is waiting on -- the FFY2025 CMS-21 report, for one -- is caught when it appears, and the gap it closes is marked closed here."
+    },
+    casefiles: {
+      title: "Case files",
+      body: "Where everything the watch pulls in is sorted and assembled: each document logged with its source, its date, and the figures taken from it, and each figure labeled primary or press-reported. Status: Case 1 is open. Its file holds the allotment series, the reported-spending workbooks, the caseload monitoring files, the Senate-side pull-together, and the OFM hunt -- and it grows on the watch's cycle."
+    },
+    verification: {
+      title: "Verification",
+      body: "Nothing is published on a flag alone. Every figure is checked against the document it came from, and where two primary sources exist -- MACPAC against TAGGS, the CMS-21 workbooks against Exhibit 33 -- they must agree before the figure is used. Status: the allotment series and the reported-spending series are dual-sourced and agree. The $654 million is labeled a projection, because its inputs are not public and one of them is already in tension with the award record."
+    },
+    publication: {
+      title: "Publication",
+      body: "This site. Findings, methods, working papers, and public copies of the source documents themselves -- free for anyone to read and re-check. If a figure here turns out to be wrong, it is fixed publicly, with the change and the reason recorded in the corrections log. Status: live, and updated as the pipeline produces verified findings."
+    },
+    requests: {
+      title: "Records requests",
+      body: "When a document exists but is posted nowhere, a request goes in: Public Records Act requests to HCA and OFM, a Freedom of Information Act request to CMS. Every request, response, delay, and denial is logged in the tracker on the Records Requests page. Status: the HCA request is being filed through its disclosure portal; the OFM and CMS requests are prepared; the Senate request was not filed, by the proxy's decision -- that record is pulled together directly instead."
+    }
+  };
+
+  var panelTitle = document.getElementById("np-title");
+  var panelBody = document.getElementById("np-body");
+  var nodes = document.querySelectorAll("svg.diagram .node");
+
+  function selectNode(id) {
+    var info = NODE_INFO[id];
+    if (!info) { return; }
+    panelTitle.textContent = info.title;
+    panelBody.textContent = info.body;
+    for (var i = 0; i < nodes.length; i++) {
+      var on = nodes[i].getAttribute("data-node") === id;
+      nodes[i].classList.toggle("selected", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  for (var i = 0; i < nodes.length; i++) {
+    (function (node) {
+      var id = node.getAttribute("data-node");
+      node.addEventListener("click", function () { selectNode(id); });
+      node.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectNode(id);
+        }
+      });
+    })(nodes[i]);
+  }
+})();
+</script>
+
+</body>
+</html>
