@@ -34,6 +34,11 @@
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.125rem;
     line-height: 1.65;
+    /* Long unbroken strings (the repository URL, file paths) must wrap
+       instead of forcing sideways scroll on a narrow screen. This only
+       changes rendering where a word would otherwise overflow, so the
+       desktop layout is untouched. */
+    overflow-wrap: break-word;
   }
   .wrap {
     max-width: 52rem;
@@ -224,6 +229,11 @@
     flex-direction: column;
     padding: 1rem 1.25rem;
     border: 1px solid var(--rule);
+    /* When the AI result, sources, and ask panels stack up, the box
+       scrolls internally instead of spilling out of the fixed overlay --
+       decisive on a short phone screen; on desktop the content fits and
+       nothing changes. */
+    overflow-y: auto;
   }
   .doc-viewer-head {
     display: flex;
@@ -343,6 +353,25 @@
     h1 { font-size: 1.9rem; }
     body { font-size: 1.05rem; }
     .wrap { padding: 1.75rem 1rem 2.25rem; }
+  }
+
+  /* --- Small screens: every feature stays, sized for thumbs ---
+     Nothing is hidden or cut below this line. The diagram scales to fit
+     the screen whole (its parts stay tappable, and the panel and the
+     text guide under it carry the words at full size), the reader goes
+     nearly full-bleed with a floor under the document pane, and every
+     button grows to a comfortable tap height. */
+  @media (max-width: 620px) {
+    h2 { font-size: 1.35rem; }
+    details.case-card, .node-panel { padding: 0.9rem 1rem; }
+    svg.diagram { min-width: 0; }
+    .system-scroll { overflow-x: visible; }
+    .doc-read, .doc-dl { padding: 0.55rem 0.85rem; }
+    .doc-viewer { padding: 0.5rem; }
+    .doc-viewer-box { padding: 0.75rem; }
+    #doc-viewer-frame { min-height: 36vh; }
+    .doc-viewer-close, .doc-ai-btn { padding: 0.55rem 1rem; }
+    .doc-ask-input { flex-basis: 9rem; padding: 0.5rem 0.8rem; }
   }
 </style>
 </head>
