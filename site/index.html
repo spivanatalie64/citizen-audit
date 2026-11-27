@@ -184,6 +184,106 @@
   #doc-count { font-size: 0.95rem; color: var(--muted); min-height: 1.4em; margin: 0.3rem 0 0.6rem; }
   #doc-none { color: var(--accent); font-weight: bold; }
 
+  /* --- Document shelf file links --- */
+  .doc-files { display: block; margin-top: 0.45rem; }
+  .doc-read, .doc-dl {
+    display: inline-block;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding: 0.18rem 0.7rem;
+    margin: 0 0.4rem 0.4rem 0;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .doc-read:hover, .doc-dl:hover, .doc-read:focus, .doc-dl:focus {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* --- Document reader overlay --- */
+  .doc-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 50;
+    padding: 1rem;
+  }
+  .doc-viewer[hidden] { display: none; }
+  .doc-viewer-box {
+    background: var(--bg);
+    color: var(--text);
+    max-width: 70rem;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+  }
+  .doc-viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .doc-viewer-head h3 { margin: 0; font-size: 1.15rem; }
+  .doc-viewer-close {
+    font: inherit;
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .doc-viewer-close:hover, .doc-viewer-close:focus {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .doc-viewer-status { color: var(--muted); min-height: 1.4em; margin: 0.4rem 0; }
+  #doc-viewer-frame {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+  }
+  .doc-viewer-fallback { margin: 0.6rem 0 0; font-size: 0.95rem; }
+  .doc-ai-row {
+    margin: 0.6rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .doc-ai-btn {
+    font: inherit;
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .doc-ai-btn:hover, .doc-ai-btn:focus { background: var(--accent); color: var(--bg); }
+  .doc-ai-btn:disabled { opacity: 0.5; cursor: wait; }
+  .doc-ai-note { font-size: 0.9rem; color: var(--muted); }
+  .doc-ai-result {
+    margin: 0.6rem 0 0;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    padding: 0.75rem 1rem;
+    white-space: pre-wrap;
+    max-height: 40%;
+    overflow-y: auto;
+  }
+  .doc-ai-result[hidden] { display: none; }
+
   footer {
     margin-top: 3rem;
     padding-top: 1.25rem;
@@ -386,33 +486,33 @@
 
 <section aria-labelledby="documents">
   <h2 id="documents">Documents held -- Case 1</h2>
-  <p>The audit's working shelf for Case 1: every document the record above was built from, held with a copy in the case file. This is the shelf the verification step checks figures against.</p>
+  <p>The audit's working shelf for Case 1: every document the record above was built from, held with a copy in the case file. This is the shelf the verification step checks figures against. Every document below opens in the reader on this page, loaded live from the audit's public GitHub repository, so the copy you read is the copy the audit holds.</p>
   <div class="doc-search-row">
     <label for="doc-search">Search the shelf</label>
     <input type="search" id="doc-search" placeholder="Try: allotment, caseload, forecast, TAGGS..." autocomplete="off">
     <p id="doc-count" aria-live="polite"></p>
   </div>
   <ul id="doc-list">
-    <li><strong>MACPAC Exhibit 34 -- Federal CHIP Allotments, four editions</strong> (covering FYs 2020-2022, 2021-2023, 2022-2024, and 2023-2025; PDF, plus a spreadsheet of the latest edition): Washington's federal CHIP allotment by year, as published across four vintages.</li>
-    <li><strong>MACPAC Exhibit 33 -- CHIP Spending by State, FFY2020, 2022, 2023, and 2024</strong> (PDF, plus a spreadsheet for FFY2024): what Washington's CHIP spending was reported as, by year.</li>
-    <li><strong>MACPAC MACStats Data Book, December 2022</strong> (full book, PDF): the source of the FFY2021 Exhibit 33 figures for Washington.</li>
-    <li><strong>HHS TAGGS award records for Washington CHIP, FFY2020-FFY2027</strong> (eight award pages): the federal grant award actions -- dates and exact dollar amounts -- behind each year's allotment.</li>
-    <li><strong>TAGGS action extract</strong> (working text file): the award dates, types, and amounts pulled from the TAGGS pages into one list.</li>
-    <li><strong>CMS-21 Annual CHIP Expenditures Reports, FFY2020-FFY2024</strong> (five archives, workbooks extracted): the federal CHIP FMR Net Expenditures workbooks, with a sheet per state.</li>
-    <li><strong>Washington CMS-21 extract</strong> (working text file): Washington's three sheets -- Medicaid-expansion CHIP, the federal-share adjustment sheet, and separate CHIP -- pulled out of the workbooks.</li>
-    <li><strong>CMS-21 annual reports index page</strong> (Medicaid.gov, as retrieved): the federal index of the annual expenditure reports.</li>
-    <li><strong>Declaration in U.S. District Court, W.D. Wash., Case 2:25-cv-00127-JCC, Document 14</strong> (PDF, filed January 21, 2025): includes a table of forecasted state fiscal year 2025 HCA physical-health expenditures, with a CHIP (Children) line.</li>
-    <li><strong>Caseload Forecast Council SCHIP monitoring files</strong> (workbook and PDF): monthly SCHIP caseload -- actuals plus the February, June, and November 2026 forecast vintages, running through June 2029. Data source stated in the file: HCA ProviderOne.</li>
-    <li><strong>Caseload Forecast Council, November 2026 Forecast Summary and Narratives</strong> (PDFs): the adopted forecast the Governor's budget is built on; searched in full, they contain no mention of SCHIP at all.</li>
-    <li><strong>2026 Legislative Budget Notes</strong> (fiscal.wa.gov, PDF): the Legislature's own budget document; a full-text search finds exactly one SCHIP mention -- a row in a caseload table -- and nothing on allotments or the reporting error.</li>
-    <li><strong>HCA decision package "93-Mandatory Caseload Adjustments," 2027-29 budget request</strong> (OFM Agency Budget Requests, PDF): a $0 placeholder whose caseload figures were, by its own text, to be finalized in the October 2026 expenditure forecast -- the forecast that is never posted.</li>
-    <li><strong>OFM Medical Assistance Expenditure Forecast page, archived copy</strong> (Wayback Machine, June 17, 2026): OFM's own description of the forecast -- produced every February and October, used by the Governor and the Legislature for the HCA budget -- on the page that links only its flow chart and its charter.</li>
-    <li><strong>The Center Square report on the Senate staff email</strong> (syndicated copy): the only public window on the October 28, 2026 staff email -- the $654 million figure and its parts, as quoted and paraphrased by the press.</li>
-    <li><strong>Post Millennial summary of the reporting</strong>: a derivative account of the Axios and Center Square stories, including HCA's stated objections to the staff math.</li>
-    <li><strong>OFM news release on the November 2026 revenue forecast</strong>: the Governor's budget office's posted forecast release -- held here in part because it does not mention CHIP at all.</li>
+    <li><strong>MACPAC Exhibit 34 -- Federal CHIP Allotments, four editions</strong> (covering FYs 2020-2022, 2021-2023, 2022-2024, and 2023-2025; PDF, plus a spreadsheet of the latest edition): Washington's federal CHIP allotment by year, as published across four vintages. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex34-2020-2022.pdf" data-title="MACPAC Exhibit 34 -- FYs 2020-2022 edition">Read: FYs 2020-2022 edition (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex34-2021-2023.pdf" data-title="MACPAC Exhibit 34 -- FYs 2021-2023 edition">Read: FYs 2021-2023 edition (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex34-2022-2024.pdf" data-title="MACPAC Exhibit 34 -- FYs 2022-2024 edition">Read: FYs 2022-2024 edition (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex34-2023-2025.pdf" data-title="MACPAC Exhibit 34 -- FYs 2023-2025 edition">Read: FYs 2023-2025 edition (PDF)</button> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/macpac-ex34-2023-2025.xlsx" download>Download: FYs 2023-2025 spreadsheet (XLSX)</a></span></li>
+    <li><strong>MACPAC Exhibit 33 -- CHIP Spending by State, FFY2020, 2022, 2023, and 2024</strong> (PDF, plus a spreadsheet for FFY2024): what Washington's CHIP spending was reported as, by year. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex33-fy2020.pdf" data-title="MACPAC Exhibit 33 -- FFY2020">Read: FFY2020 (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex33-fy2022.pdf" data-title="MACPAC Exhibit 33 -- FFY2022">Read: FFY2022 (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex33-fy2023.pdf" data-title="MACPAC Exhibit 33 -- FFY2023">Read: FFY2023 (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/macpac-ex33-fy2024.pdf" data-title="MACPAC Exhibit 33 -- FFY2024">Read: FFY2024 (PDF)</button> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/macpac-ex33-fy2024.xlsx" download>Download: FFY2024 spreadsheet (XLSX)</a></span></li>
+    <li><strong>MACPAC MACStats Data Book, December 2022</strong> (full book, PDF): the source of the FFY2021 Exhibit 33 figures for Washington. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/macstats-dec2022.pdf" data-title="MACPAC MACStats Data Book, December 2022">Read: full book (PDF)</button></span></li>
+    <li><strong>HHS TAGGS award records for Washington CHIP, FFY2020-FFY2027</strong> (eight award pages): the federal grant award actions -- dates and exact dollar amounts -- behind each year's allotment. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2020.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2020">Read: FFY2020</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2021.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2021">Read: FFY2021</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2022.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2022">Read: FFY2022</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2023.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2023">Read: FFY2023</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2024.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2024">Read: FFY2024</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2025.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2025">Read: FFY2025</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2026.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2026">Read: FFY2026</button> <button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-chip-fy2027.html" data-title="HHS TAGGS award record -- Washington CHIP, FFY2027">Read: FFY2027</button></span></li>
+    <li><strong>TAGGS action extract</strong> (working text file): the award dates, types, and amounts pulled from the TAGGS pages into one list. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/taggs-wa-actions.txt" data-title="TAGGS action extract">Read: action extract (text)</button></span></li>
+    <li><strong>CMS-21 Annual CHIP Expenditures Reports, FFY2020-FFY2024</strong> (five archives, workbooks extracted): the federal CHIP FMR Net Expenditures workbooks, with a sheet per state. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/cms21/2020/FY 2020 CHIP FMR NET EXPENDITURES.pdf" data-title="CMS-21 Annual CHIP Expenditures Report -- FFY2020 workbook">Read: FFY2020 workbook (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/cms21/2021/FY 2021 CHIP FMR NET EXPENDITURES.pdf" data-title="CMS-21 Annual CHIP Expenditures Report -- FFY2021 workbook">Read: FFY2021 workbook (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/cms21/2022/FY 2022 CHIP FMR NET EXPENDITURES.pdf" data-title="CMS-21 Annual CHIP Expenditures Report -- FFY2022 workbook">Read: FFY2022 workbook (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/cms21/2023/FY 2023 CHIP FMR NET EXPENDITURES.pdf" data-title="CMS-21 Annual CHIP Expenditures Report -- FFY2023 workbook">Read: FFY2023 workbook (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/cms21/2024/FY 2024 CHIP FMR NET EXPENDITURES.pdf" data-title="CMS-21 Annual CHIP Expenditures Report -- FFY2024 workbook">Read: FFY2024 workbook (PDF)</button> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cms21-expend2020.zip" download>Download: FFY2020 archive (ZIP)</a> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cms21-expend2021.zip" download>Download: FFY2021 archive (ZIP)</a> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cms21-expend2022.zip" download>Download: FFY2022 archive (ZIP)</a> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cms21-expend2023.zip" download>Download: FFY2023 archive (ZIP)</a> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cms21-expend2024.zip" download>Download: FFY2024 archive (ZIP)</a></span></li>
+    <li><strong>Washington CMS-21 extract</strong> (working text file): Washington's three sheets -- Medicaid-expansion CHIP, the federal-share adjustment sheet, and separate CHIP -- pulled out of the workbooks. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/cms21-wa-extract.txt" data-title="Washington CMS-21 extract">Read: Washington extract (text)</button></span></li>
+    <li><strong>CMS-21 annual reports index page</strong> (Medicaid.gov, as retrieved): the federal index of the annual expenditure reports. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/cms21-annual-page.html" data-title="CMS-21 annual reports index page (Medicaid.gov, as retrieved)">Read: index page (HTML)</button></span></li>
+    <li><strong>Declaration in U.S. District Court, W.D. Wash., Case 2:25-cv-00127-JCC, Document 14</strong> (PDF, filed January 21, 2025): includes a table of forecasted state fiscal year 2025 HCA physical-health expenditures, with a CHIP (Children) line. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/court-decl-wawd-2-25-cv-00127-doc14.pdf" data-title="Declaration in U.S. District Court, W.D. Wash., Case 2:25-cv-00127-JCC, Document 14">Read: declaration (PDF)</button></span></li>
+    <li><strong>Caseload Forecast Council SCHIP monitoring files</strong> (workbook and PDF): monthly SCHIP caseload -- actuals plus the February, June, and November 2026 forecast vintages, running through June 2029. Data source stated in the file: HCA ProviderOne. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/cfc-schip-monitoring.pdf" data-title="Caseload Forecast Council SCHIP monitoring file">Read: monitoring file (PDF)</button> <a class="doc-dl" href="https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/case1/downloads/cfc-schip-monitoring.xlsx" download>Download: monitoring workbook (XLSX)</a></span></li>
+    <li><strong>Caseload Forecast Council, November 2026 Forecast Summary and Narratives</strong> (PDFs): the adopted forecast the Governor's budget is built on; searched in full, they contain no mention of SCHIP at all. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/cfc-forecast-summary.pdf" data-title="Caseload Forecast Council, November 2026 Forecast Summary">Read: Forecast Summary (PDF)</button> <button type="button" class="doc-read" data-doc="case1/downloads/cfc-forecast-narratives.pdf" data-title="Caseload Forecast Council, November 2026 Forecast Narratives">Read: Forecast Narratives (PDF)</button></span></li>
+    <li><strong>2026 Legislative Budget Notes</strong> (fiscal.wa.gov, PDF): the Legislature's own budget document; a full-text search finds exactly one SCHIP mention -- a row in a caseload table -- and nothing on allotments or the reporting error. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/fiscal-2026-legislative-budget-notes.pdf" data-title="2026 Legislative Budget Notes">Read: budget notes (PDF)</button></span></li>
+    <li><strong>HCA decision package "93-Mandatory Caseload Adjustments," 2027-29 budget request</strong> (OFM Agency Budget Requests, PDF): a $0 placeholder whose caseload figures were, by its own text, to be finalized in the October 2026 expenditure forecast -- the forecast that is never posted. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/abr-hca-2027-29-mandatory-caseload-adjustments.pdf" data-title="HCA decision package 93 -- Mandatory Caseload Adjustments, 2027-29 budget request">Read: decision package (PDF)</button></span></li>
+    <li><strong>OFM Medical Assistance Expenditure Forecast page, archived copy</strong> (Wayback Machine, June 17, 2026): OFM's own description of the forecast -- produced every February and October, used by the Governor and the Legislature for the HCA budget -- on the page that links only its flow chart and its charter. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/ofm-maef-page-wayback-20260617.html" data-title="OFM Medical Assistance Expenditure Forecast page, archived copy (June 17, 2026)">Read: archived page (HTML)</button></span></li>
+    <li><strong>The Center Square report on the Senate staff email</strong> (syndicated copy): the only public window on the October 28, 2026 staff email -- the $654 million figure and its parts, as quoted and paraphrased by the press. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/senate-centersquare-brushwood.html" data-title="The Center Square report on the Senate staff email (syndicated copy)">Read: report (HTML)</button></span></li>
+    <li><strong>Post Millennial summary of the reporting</strong>: a derivative account of the Axios and Center Square stories, including HCA's stated objections to the staff math. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/senate-postmillennial-newshangover.html" data-title="Post Millennial summary of the reporting">Read: summary (HTML)</button></span></li>
+    <li><strong>OFM news release on the November 2026 revenue forecast</strong>: the Governor's budget office's posted forecast release -- held here in part because it does not mention CHIP at all. <span class="doc-files"><button type="button" class="doc-read" data-doc="case1/downloads/ofm-nov2026-forecast-release.html" data-title="OFM news release on the November 2026 revenue forecast">Read: news release (HTML)</button></span></li>
   </ul>
   <p id="doc-none" hidden>No documents on the shelf match that search.</p>
-  <p>These are the audit's working copies, held in Case 1's file. What is posted on this page is what each document is and what was taken from it; the copies themselves are the audit's evidence, kept with the case.</p>
+  <p>These are the audit's working copies, held in Case 1's file. What is posted on this page is what each document is and what was taken from it; the copies themselves are the audit's evidence, kept with the case. They are kept in the audit's public repository -- <a href="https://github.com/spivanatalie64/citizen-audit">github.com/spivanatalie64/citizen-audit</a> -- and the reader on this page loads them from there, live, so the copy you check a figure against is the same file the audit holds.</p>
 </section>
 
 <section aria-labelledby="requests">
@@ -506,6 +606,25 @@
   <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
 </footer>
 
+</div>
+
+
+<div id="doc-viewer" class="doc-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="doc-viewer-title">
+  <div class="doc-viewer-box">
+    <div class="doc-viewer-head">
+      <h3 id="doc-viewer-title">Document</h3>
+      <button type="button" id="doc-viewer-close" class="doc-viewer-close">Close</button>
+    </div>
+    <p id="doc-viewer-status" class="doc-viewer-status" aria-live="polite"></p>
+    <iframe id="doc-viewer-frame" title="Document reader"></iframe>
+    <div class="doc-ai-row">
+      <button type="button" id="doc-ai-summary" class="doc-ai-btn">AI Summary</button>
+      <button type="button" id="doc-ai-translate" class="doc-ai-btn">AI Translate</button>
+      <span class="doc-ai-note">Plain-English help with this document: a short summary, or the legalese translated into everyday language.</span>
+    </div>
+    <div id="doc-ai-result" class="doc-ai-result" hidden></div>
+    <p class="doc-viewer-fallback">If the reader cannot load the file, <a id="doc-viewer-direct" href="#" target="_blank" rel="noopener">open it directly from the repository</a>.</p>
+  </div>
 </div>
 
 <script>
@@ -612,6 +731,127 @@
       }
     });
     if (docCount) { docCount.textContent = items.length + " documents on the shelf."; }
+  }
+
+  /* --- Document reader: every file loads live from the public GitHub repository --- */
+  var RAW_BASE = "https://raw.githubusercontent.com/spivanatalie64/citizen-audit/main/";
+  var DOC_MIME = { pdf: "application/pdf", html: "text/html", txt: "text/plain" };
+  var viewer = document.getElementById("doc-viewer");
+  var vFrame = document.getElementById("doc-viewer-frame");
+  var vTitle = document.getElementById("doc-viewer-title");
+  var vStatus = document.getElementById("doc-viewer-status");
+  var vDirect = document.getElementById("doc-viewer-direct");
+  var vClose = document.getElementById("doc-viewer-close");
+  var currentObjectUrl = null;
+  var currentDocPath = null;
+
+  function closeViewer() {
+    if (!viewer) { return; }
+    viewer.hidden = true;
+    if (vFrame) { vFrame.removeAttribute("src"); }
+    if (currentObjectUrl) {
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+    document.body.style.overflow = "";
+    currentDocPath = null;
+    resetAi();
+  }
+
+  function openViewer(path, title) {
+    if (!viewer || !vFrame) { return; }
+    currentDocPath = path;
+    resetAi();
+    var url = RAW_BASE + encodeURI(path);
+    var ext = path.split(".").pop().toLowerCase();
+    vTitle.textContent = title;
+    vDirect.href = url;
+    vStatus.textContent = "Loading the document live from the repository. The largest file on the shelf runs about 21 MB, so this can take a moment...";
+    vFrame.removeAttribute("src");
+    viewer.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (vClose) { vClose.focus(); }
+    fetch(url)
+      .then(function (resp) {
+        if (!resp.ok) { throw new Error("HTTP " + resp.status); }
+        return resp.blob();
+      })
+      .then(function (blob) {
+        var typed = new Blob([blob], { type: DOC_MIME[ext] || "application/octet-stream" });
+        if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); }
+        currentObjectUrl = URL.createObjectURL(typed);
+        vFrame.src = currentObjectUrl;
+        vStatus.textContent = "";
+      })
+      .catch(function (err) {
+        vStatus.textContent = "The reader could not load this file (" + err.message + "). Use the direct link below the reader instead.";
+      });
+  }
+
+  var readButtons = document.querySelectorAll(".doc-read");
+  for (var m = 0; m < readButtons.length; m++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        openViewer(btn.getAttribute("data-doc"), btn.getAttribute("data-title"));
+      });
+    })(readButtons[m]);
+  }
+  if (vClose) { vClose.addEventListener("click", closeViewer); }
+  if (viewer) {
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) { closeViewer(); }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !viewer.hidden) { closeViewer(); }
+    });
+  }
+
+  /* --- AI plain-English help: summary, and legalese translated to everyday English.
+         Talks to a server-side proxy; no key lives in this page. --- */
+  var AI_ENDPOINT = "https://track.acreetionos.org/ai/explain";
+  var aiSummaryBtn = document.getElementById("doc-ai-summary");
+  var aiTranslateBtn = document.getElementById("doc-ai-translate");
+  var aiResult = document.getElementById("doc-ai-result");
+
+  function resetAi() {
+    if (aiResult) { aiResult.hidden = true; aiResult.textContent = ""; }
+    if (aiSummaryBtn) { aiSummaryBtn.disabled = false; }
+    if (aiTranslateBtn) { aiTranslateBtn.disabled = false; }
+  }
+
+  function runAi(mode) {
+    if (!currentDocPath || !aiResult) { return; }
+    aiResult.hidden = false;
+    aiResult.textContent = "Working on it...";
+    if (aiSummaryBtn) { aiSummaryBtn.disabled = true; }
+    if (aiTranslateBtn) { aiTranslateBtn.disabled = true; }
+    fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: currentDocPath, mode: mode })
+    })
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        if (data && data.text) {
+          aiResult.textContent = data.text;
+        } else {
+          aiResult.textContent = "The explanation service is not available yet. The document itself is above.";
+        }
+      })
+      .catch(function () {
+        aiResult.textContent = "The explanation service is not available yet. The document itself is above.";
+      })
+      .then(function () {
+        if (aiSummaryBtn) { aiSummaryBtn.disabled = false; }
+        if (aiTranslateBtn) { aiTranslateBtn.disabled = false; }
+      });
+  }
+
+  if (aiSummaryBtn) {
+    aiSummaryBtn.addEventListener("click", function () { runAi("summary"); });
+  }
+  if (aiTranslateBtn) {
+    aiTranslateBtn.addEventListener("click", function () { runAi("translate"); });
   }
 })();
 </script>
