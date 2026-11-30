@@ -14,11 +14,9 @@
   }
 
   /* --- Scroll reveal (the same .reveal pattern as acreetionos.org) --- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    for (var i = 0; i < revealEls.length; i++) { revealEls[i].classList.add("in"); }
-  } else {
-    var revealObs = new IntersectionObserver(function (entries) {
+  var revealObs = null;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
@@ -26,7 +24,27 @@
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    revealEls.forEach(function (el) { revealObs.observe(el); });
+  }
+  var watchReveal = function (el) {
+    if (revealObs) { revealObs.observe(el); }
+    else { el.classList.add("in"); }
+  };
+  document.querySelectorAll(".reveal").forEach(watchReveal);
+  /* Content injected after this script runs (for example the auto-opened
+     case cards, which archive-pages.js renders from the live registry)
+     carries the same .reveal class but was never registered with the
+     observer, so it stayed at opacity 0 -- in the DOM, but never painted.
+     Register .reveal elements whenever they are added to the page. */
+  if ("MutationObserver" in window && document.body) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        m.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) { return; }
+          if (node.classList && node.classList.contains("reveal")) { watchReveal(node); }
+          if (node.querySelectorAll) { node.querySelectorAll(".reveal").forEach(watchReveal); }
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   /* --- Stats band: count up when it enters the viewport ---
