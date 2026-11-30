@@ -20,7 +20,12 @@
     return new URLSearchParams(window.location.search).get(name);
   }
   function getJSON(url) {
-    return fetch(url).then(function (r) { return r.json(); });
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : null;
+    return fetch(url, ctl ? { signal: ctl.signal } : undefined)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (timer) { clearTimeout(timer); } return j; },
+            function (e) { if (timer) { clearTimeout(timer); } throw e; });
   }
   function tagsOf(r) {
     return (r.tags || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean);
