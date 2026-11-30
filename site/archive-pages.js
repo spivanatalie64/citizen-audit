@@ -310,8 +310,136 @@
     }
   }
 
+  /* ---------------- Cases index (auto-opened) ---------------- */
+  var TRIGGER_LABELS = {
+    agency_new: "New agency in the archive",
+    topic_threshold: "Topic crossed the document threshold",
+    document_production: "Formal production / report record",
+    hand: "Opened by hand"
+  };
+  function renderCases() {
+    var el = document.getElementById("auto-cases");
+    if (!el) { return; }
+    getJSON(API + "/cases").then(function (d) {
+      var list = (d.cases || []).filter(function (c) { return !c.hand_built; });
+      if (!list.length) {
+        el.innerHTML = "<p class='archive-note2'>No cases have been opened automatically yet. The detector runs hourly.</p>";
+        return;
+      }
+      el.innerHTML = list.map(function (c) {
+        var when = c.opened_at ? new Date(c.opened_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
+        return "<div class='case-index reveal'>" +
+          "<p class='case-docket'><span>Case File " + esc(String(c.number).padStart(2, "0")) + "</span><span class='chip'>OPEN</span></p>" +
+          "<h3><a href='" + esc(c.page || ("/case.html?n=" + c.number)) + "'>Case " + esc(c.number) + ": " + esc(c.title) + "</a></h3>" +
+          "<p class='index-meta'>" + esc(TRIGGER_LABELS[c.trigger_type] || c.trigger_type || "") +
+          (c.document_count != null ? " &middot; " + esc(c.document_count) + " document" + (c.document_count === 1 ? "" : "s") : "") +
+          (when ? " &middot; opened " + esc(when) : "") + "</p></div>";
+      }).join("");
+    }).catch(function () {
+      el.innerHTML = "<p class='archive-note2'>The case registry did not answer. Try again in a moment.</p>";
+    });
+  }
+
+  /* ---------------- One auto-opened case ---------------- */
+  function docLink(num) {
+    return "<a href='" + API + "/doc/" + encodeURIComponent(num) + "'>" + esc(num) + "</a>";
+  }
+  function renderCase() {
+    var n = param("n") || "";
+    var titleEl = document.getElementById("case-title");
+    var metaEl = document.getElementById("case-meta");
+    var trigEl = document.getElementById("case-trigger");
+    var tlEl = document.getElementById("case-timeline");
+    var keyEl = document.getElementById("case-keydocs");
+    var briefEl = document.getElementById("case-brief");
+    var logEl = document.getElementById("case-log");
+    if (!n) {
+      if (metaEl) { metaEl.textContent = ""; }
+      trigEl.innerHTML = "<p class='archive-note2'>No case was named. <a href='/cases.html'>See all cases</a>.</p>";
+      return;
+    }
+    getJSON(API + "/cases/" + encodeURIComponent(n)).then(function (c) {
+      if (titleEl) { titleEl.textContent = "Case " + c.number + ": " + c.title; }
+      document.title = "Case " + c.number + ": " + c.title + " -- Audit Them Externally";
+      var docs = c.documents || {};
+      var yrs = docs.years && docs.years.min != null
+        ? ", catalog years " + docs.years.min + (docs.years.max && docs.years.max !== docs.years.min ? " to " + docs.years.max : "")
+        : "";
+      var when = c.opened_at ? new Date(c.opened_at).toLocaleString("en-US") : "";
+      if (metaEl) {
+        metaEl.textContent = "Opened automatically" + (when ? " on " + when : "") +
+          ". The archive holds " + (docs.count || 0) + " document" + (docs.count === 1 ? "" : "s") +
+          " in this case" + yrs + ". Status: " + (c.status || "open") + ".";
+      }
+      var trig = c.trigger || {};
+      trigEl.innerHTML = "<p>" + esc(trig.detail || "") + "</p>" +
+        (trig.documents && trig.documents.length
+          ? "<p class='index-meta'>Record(s) that fired the trigger: " + trig.documents.map(docLink).join(", ") + "</p>"
+          : "");
+      if (tlEl) {
+        var rows = (docs.timeline || []).map(function (t) {
+          return "<p class='index-meta'><strong>" + esc(t.year == null ? "Year not recorded" : t.year) + "</strong> -- " +
+            esc(t.count) + " document" + (t.count === 1 ? "" : "s") + ": " +
+            (t.numbers || []).map(docLink).join(", ") + "</p>";
+        }).join("");
+        tlEl.innerHTML = rows || "<p class='archive-note2'>No documents cataloged in this case yet.</p>";
+      }
+      if (keyEl) {
+        var kd = c.key_documents || [];
+        keyEl.innerHTML = kd.length ? kd.map(function (r) {
+          return "<article class='result-card2'>" +
+            "<p class='result-meta2'><span class='doc-number'>" + esc(r.number) + "</span> " +
+            esc(r.agency || "") + (r.year ? " &middot; " + esc(r.year) : "") + "</p>" +
+            "<h3><a href='" + esc(r.url) + "'>" + esc(r.title) + "</a></h3>" +
+            (r.extract ? "<p class='result-snippet2'>" + esc(r.extract) + "</p>" : "") +
+            "<p><a href='" + esc(r.url) + "'>Open the document</a></p></article>";
+        }).join("") : "<p class='archive-note2'>No key documents identified yet.</p>";
+      }
+      if (briefEl) {
+        var b = c.brief;
+        if (!b) {
+          briefEl.innerHTML = "<p class='archive-note2'>No brief has been generated for this case yet.</p>";
+        } else if (b.status === "grounded") {
+          var html = "";
+          (b.text || "").split(/\n{2,}/).forEach(function (para) {
+            html += "<p>" + bold(para).replace(/\n/g, "<br>") + "</p>";
+          });
+          if (b.sources && b.sources.length) {
+            html += "<div class='ask-sources'><p class='ask-sources-head'>From the documents:</p>";
+            b.sources.forEach(function (s) {
+              html += "<blockquote class='ask-quote2'>&ldquo;" + esc(s.quote) + "&rdquo;" +
+                "<cite>-- " + esc(s.number) + ", " + esc(s.title || "") +
+                " &middot; <a href='" + esc(s.url) + "'>Read the document</a></cite></blockquote>";
+            });
+            html += "</div><p class='verified-line'>Verified against the documents -- two checks passed.</p>";
+          }
+          if (b.generated_at) {
+            html += "<p class='index-meta'>Brief written " + esc(new Date(b.generated_at).toLocaleString("en-US")) +
+              " from " + esc(b.document_count) + " documents.</p>";
+          }
+          briefEl.innerHTML = html;
+        } else {
+          briefEl.innerHTML = "<p>" + esc(b.text || "The archive does not yet hold enough grounded material in this case's own documents to write a starting brief.") + "</p>" +
+            (b.generated_at ? "<p class='index-meta'>Last attempted " + esc(new Date(b.generated_at).toLocaleString("en-US")) + ".</p>" : "");
+        }
+      }
+      if (logEl) {
+        logEl.innerHTML = (c.log || []).map(function (e) {
+          return "<p class='index-meta'>" + esc(e.at ? new Date(e.at).toLocaleString("en-US") : "") +
+            " -- <strong>" + esc(e.event) + "</strong>: " + esc(e.detail || "") + "</p>";
+        }).join("") || "<p class='archive-note2'>No log entries yet.</p>";
+      }
+    }).catch(function () {
+      if (metaEl) { metaEl.textContent = ""; }
+      trigEl.innerHTML = "<p class='archive-note2'>The case registry did not answer, or there is no case with that number. <a href='/cases.html'>See all cases</a>.</p>";
+      keyEl.innerHTML = ""; briefEl.innerHTML = "";
+    });
+  }
+
   if (page === "topics") { renderTopics(); }
   else if (page === "topic") { renderTopic(); }
   else if (page === "agencies") { renderAgencies(); }
   else if (page === "agency") { renderAgency(); }
+  else if (page === "cases") { renderCases(); }
+  else if (page === "case") { renderCase(); }
 })();

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#0c2b1a">
 </head>
-<body>
+<body data-archive-page="cases">
 <header class="site-head">
   <div class="utility-bar">
     <div class="bar-in">
@@ -60,7 +60,9 @@
     <h3><a href="/case-1.html">Case 1: Health Care Authority -- CHIP reporting</a></h3>
     <p>HCA admitted it underreported Washington's CHIP spending to CMS for 2020-2025. The findings, the figures, and the gaps are in the case file.</p>
   </div>
-  <p>Future cases will be listed here as they open.</p>
+  <h2>Opened automatically</h2>
+  <p>The archive now opens cases on its own. An hourly scan reads the catalog, and when it finds an agency, a topic, or a formal record that has no case yet, it opens one, writes down exactly why, and drafts a starting brief from that case's own documents. The list below is read live from the case registry -- a case appears here the hour it opens.</p>
+  <div id="auto-cases"><p class="archive-note2">Reading the case registry...</p></div>
 </section>
 </main>
 
@@ -76,5 +78,6 @@
 </footer>
 
 <script src="/site.js" defer></script>
+<script src="/archive-pages.js" defer></script>
 </body>
 </html>
