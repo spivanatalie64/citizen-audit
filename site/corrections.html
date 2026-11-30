@@ -8,6 +8,22 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#0c2b1a">
+<style>
+.corr-form { display: grid; gap: .45rem; margin-top: 1rem; max-width: 44rem; }
+.corr-form label { font-family: var(--sans); font-weight: 600; font-size: .95rem; margin-top: .7rem; }
+.corr-form .req { color: var(--gold-deep, #8a6d1f); }
+.corr-form input, .corr-form select, .corr-form textarea {
+  font: inherit; padding: .75rem 1rem; width: 100%;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); color: var(--ink);
+}
+.corr-form input:focus-visible, .corr-form select:focus-visible,
+.corr-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.corr-form .btn { justify-self: start; margin-top: 1rem; cursor: pointer; }
+.corr-form .btn[disabled] { opacity: .6; cursor: wait; }
+.corr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#corr-status { margin-top: .6rem; }
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -57,6 +73,52 @@
   <p><strong>No corrections have been recorded yet.</strong></p>
 </section>
 
+<section class="reveal" aria-labelledby="send-correction">
+  <h2 id="send-correction">Send a correction</h2>
+  <p>If a figure, a date, a name, or a claim on this site is wrong, say so here. Every correction sent through this form goes into a queue, and each one is read and checked against the public record. When the audit changes, the change and the reason are posted in the log above -- in the open, with no silent edits.</p>
+  <p>You do not need to give your name or an email. Leave them blank unless you want a follow-up on this correction.</p>
+
+  <form id="corr-form" class="corr-form" action="https://track.acreetionos.org/corrections/submit" method="post">
+    <label for="corr-about">What is this correction about?</label>
+    <select id="corr-about" name="about">
+      <option value="A page on this site">A page on this site</option>
+      <option value="Case 1 -- HCA CHIP reporting">Case 1 -- HCA CHIP reporting</option>
+      <option value="A document in the archive">A document in the archive</option>
+      <option value="A topic or agency page">A topic or agency page</option>
+      <option value="Something else">Something else</option>
+    </select>
+
+    <label for="corr-ref">Page link, case, or document <span class="req" aria-hidden="true">*</span></label>
+    <input id="corr-ref" name="page_ref" type="text" required maxlength="500" placeholder="Paste the page link, or name the case or document">
+
+    <label for="corr-current">What does the audit currently say? <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="corr-current" name="current_text" required maxlength="4000" rows="5"></textarea>
+
+    <label for="corr-fix">What should it say? <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="corr-fix" name="correction_text" required maxlength="4000" rows="5"></textarea>
+
+    <label for="corr-evidence">Evidence or source link (if you have one)</label>
+    <input id="corr-evidence" name="evidence" type="url" maxlength="1000" placeholder="https://">
+
+    <label for="corr-name">Your name (optional)</label>
+    <input id="corr-name" name="name" type="text" maxlength="120" autocomplete="name">
+
+    <label for="corr-email">Your email (optional -- only used to follow up on this correction)</label>
+    <input id="corr-email" name="email" type="email" maxlength="254" autocomplete="email">
+
+    <div class="corr-hp" aria-hidden="true">
+      <label for="corr-website">Website (leave this blank)</label>
+      <input id="corr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" class="btn btn-evergreen" id="corr-submit">Send the correction</button>
+    <p id="corr-status" class="archive-note" aria-live="polite"></p>
+  </form>
+  <div id="corr-done" hidden>
+    <p><strong>Received.</strong> Your correction is in the queue. It will be read and checked against the record; if the audit changes, the change will be posted in the corrections log on this page.</p>
+  </div>
+</section>
+
 <section class="reveal" aria-labelledby="breaks">
   <h2 id="breaks">Tell us where it breaks</h2>
   <p>This audit is published as it runs, on purpose: so its flaws can be found in the open, the same standard it asks of the state. If you can see where it breaks -- the law, the money, the records, the method -- say so. And you can point at any agency, any program, any decision: everything in Washington state government is in scope. The proxy reads and answers comments on her public Facebook page, and corrections are posted here, on the record.</p>
@@ -69,11 +131,85 @@
 <div class="bar-in">
 <p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
 <p class="why-line"><a class="why-link" href="/why.html">Why did I do this?</a></p>
-  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p class="no-collect">No trackers. No cookies. No analytics. The only thing this page collects is a correction you choose to send.</p>
   <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
 </div>
 </footer>
 
 <script src="/site.js" defer></script>
+<script>
+(function () {
+  var form = document.getElementById("corr-form");
+  if (!form) return;
+  var status = document.getElementById("corr-status");
+  var done = document.getElementById("corr-done");
+  var btn = document.getElementById("corr-submit");
+
+  // Offer the live case registry in the "about" selector, best-effort.
+  fetch("https://track.acreetionos.org/archive/cases")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var sel = document.getElementById("corr-about");
+      (data.cases || []).forEach(function (c) {
+        if (c.number === 1) return; // already a static option
+        var o = document.createElement("option");
+        o.value = "Case " + c.number + " -- " + c.title;
+        o.textContent = o.value;
+        sel.insertBefore(o, sel.children[2] || null);
+      });
+    })
+    .catch(function () { /* static options are enough */ });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.textContent = "";
+    var get = function (id) { return document.getElementById(id).value.trim(); };
+    var payload = {
+      about: get("corr-about"),
+      page_ref: get("corr-ref"),
+      current_text: get("corr-current"),
+      correction_text: get("corr-fix"),
+      evidence: get("corr-evidence"),
+      name: get("corr-name"),
+      email: get("corr-email"),
+      website: get("corr-website")
+    };
+    if (!payload.page_ref || !payload.current_text || !payload.correction_text) {
+      status.textContent = "Please fill in what the correction is about, what the audit currently says, and what it should say.";
+      return;
+    }
+    if (payload.evidence && !/^https?:\/\//i.test(payload.evidence)) {
+      status.textContent = "The evidence link must start with http:// or https://.";
+      return;
+    }
+    if (payload.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) {
+      status.textContent = "That email address does not look complete -- or leave it blank.";
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = "Sending...";
+    fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; });
+    }).then(function (res) {
+      if (res.ok) {
+        form.hidden = true;
+        done.hidden = false;
+        done.setAttribute("tabindex", "-1");
+        done.focus();
+      } else {
+        btn.disabled = false;
+        status.textContent = (res.j && res.j.error) || "That did not go through. Please try again.";
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      status.textContent = "That did not go through -- the queue could not be reached. Please try again.";
+    });
+  });
+})();
+</script>
 </body>
 </html>
