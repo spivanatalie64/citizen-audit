@@ -59,6 +59,13 @@
     color: var(--muted);
   }
   .status-line strong { color: var(--accent); }
+  .iteration-note {
+    margin: 1rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--rule);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
   h2 {
     font-size: 1.5rem;
     margin: 2.5rem 0 0.75rem;
