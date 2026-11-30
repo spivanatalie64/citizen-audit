@@ -834,3 +834,69 @@ svg.diagram .node .n-sub { font-size: 11.5px; fill: var(--muted); }
 .ask-quote cite { display: block; margin-top: .35rem; font-style: normal; font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
 .verified-line { font-family: var(--sans); font-size: .85rem; color: var(--evergreen); font-weight: 600; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- How this works: status link + PDF popup ---------- */
+.masthead-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.how-link-line { margin: 0; }
+.how-link {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-family: var(--font-sans); font-size: 0.78rem; color: var(--muted);
+  text-decoration: underline; text-underline-offset: 2px; text-align: right;
+}
+.how-link:hover, .how-link:focus { color: var(--accent-deep); }
+.how-modal {
+  position: fixed; inset: 0; z-index: 90; padding: 1rem;
+  background: rgba(6, 23, 13, 0.72);
+  display: flex; align-items: center; justify-content: center;
+}
+.how-modal[hidden] { display: none; }
+.how-modal-box {
+  background: var(--bg); color: var(--text);
+  width: 100%; max-width: 64rem; height: 100%; max-height: 92vh;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1rem 1.25rem; box-shadow: var(--shadow);
+}
+.how-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.how-modal-head h2 { margin: 0; font-size: 1.3rem; }
+.how-modal-close {
+  font: inherit; font-family: var(--font-sans); font-size: 0.9rem;
+  padding: 0.35rem 1rem; border: 1px solid var(--evergreen); border-radius: 999px;
+  background: transparent; color: var(--evergreen); cursor: pointer; white-space: nowrap;
+}
+.how-modal-close:hover, .how-modal-close:focus { background: var(--evergreen); color: var(--bg); }
+.how-modal-frame { flex: 1; width: 100%; border: 1px solid var(--rule); background: #ffffff; margin-top: 0.75rem; }
+.how-modal-fallback { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted); }
+body.how-open { overflow: hidden; }
+@media (max-width: 620px) {
+  .how-modal { padding: 0.5rem; }
+  .how-modal-box { padding: 0.75rem; }
+  .how-modal-close { padding: 0.55rem 1rem; }
+}
+
+/* ---------- Footer: Why did I do this? ---------- */
+.why-line { margin: 0.2rem 0 0.6rem; }
+.why-link { font-size: 0.85rem; color: var(--muted); }
+.why-link:hover, .why-link:focus { color: var(--accent-deep); }
+
+/* ---------- Topics + Agencies (auto-populated from the archive catalog) ---------- */
+.index-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 1rem 0 1.5rem; }
+.index-card {
+  border: 1px solid var(--rule); border-left: 3px solid var(--gold);
+  border-radius: 10px; padding: 1rem 1.2rem; background: var(--card);
+}
+.index-card h3 { margin: 0.2rem 0 0.4rem; font-size: 1.15rem; }
+.index-card p { margin: 0 0 0.4rem; }
+.index-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin: 0; }
+.archive-note2 { font-family: var(--font-sans); font-size: 0.92rem; color: var(--muted); }
+.result-card2 {
+  border: 1px solid var(--rule); border-left: 3px solid var(--gold);
+  border-radius: 10px; padding: 1rem 1.2rem; background: var(--card); margin: 0 0 1rem;
+}
+.result-card2 h3 { margin: 0.2rem 0 0.4rem; font-size: 1.15rem; }
+.result-meta2 { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin: 0; }
+.result-meta2 .doc-number { color: var(--gold); font-weight: 700; }
+.result-snippet2 { font-size: 0.95rem; color: var(--muted); }
+.result-snippet2 mark { background: var(--gold-pale); color: inherit; padding: 0 0.12em; border-radius: 2px; }
+.ask-quote2 { margin: 0 0 1rem; padding: 0.4rem 0 0.4rem 1rem; border-left: 3px solid var(--gold); font-style: italic; }
+.ask-quote2 cite { display: block; margin-top: 0.35rem; font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }

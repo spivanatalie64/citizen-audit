@@ -66,3 +66,49 @@
     nums.forEach(function (el) { statObs.observe(el); });
   }
 })();
+
+/* --- How this works: PDF popup (injected once, wired to every
+       [data-how-open] button under the System status line) --- */
+(function () {
+  var openers = document.querySelectorAll("[data-how-open]");
+  if (!openers.length) { return; }
+  var overlay = document.createElement("div");
+  overlay.className = "how-modal";
+  overlay.hidden = true;
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "How this works");
+  overlay.innerHTML =
+    '<div class="how-modal-box">' +
+    '<div class="how-modal-head"><h2>How this works</h2>' +
+    '<button type="button" class="how-modal-close">Close</button></div>' +
+    '<iframe class="how-modal-frame" title="How this works (PDF)"></iframe>' +
+    '<p class="how-modal-fallback">If the document does not appear above, ' +
+    '<a href="/how-this-works.pdf">download the PDF</a>.</p></div>';
+  document.body.appendChild(overlay);
+  var frame = overlay.querySelector(".how-modal-frame");
+  var closeBtn = overlay.querySelector(".how-modal-close");
+  var lastFocus = null;
+  function openHow() {
+    lastFocus = document.activeElement;
+    if (!frame.getAttribute("src")) { frame.setAttribute("src", "/how-this-works.pdf"); }
+    overlay.hidden = false;
+    document.body.classList.add("how-open");
+    closeBtn.focus();
+  }
+  function closeHow() {
+    overlay.hidden = true;
+    document.body.classList.remove("how-open");
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+  for (var i = 0; i < openers.length; i++) {
+    openers[i].addEventListener("click", openHow);
+  }
+  closeBtn.addEventListener("click", closeHow);
+  overlay.addEventListener("click", function (ev) {
+    if (ev.target === overlay) { closeHow(); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !overlay.hidden) { closeHow(); }
+  });
+})();
