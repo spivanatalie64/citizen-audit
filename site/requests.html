@@ -7,43 +7,65 @@
 <meta name="description" content="An unofficial, citizen-run audit of Washington state government -- coordinated by Natalie Cole-Clift Spiva, acting as proxy.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c2b1a">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <p class="site-title"><a href="/">Audit Them Externally</a></p>
+<header class="site-head">
+  <div class="utility-bar">
+    <div class="bar-in">
+      <span>An Unofficial Citizen Audit</span>
+      <span class="utility-right">Washington State &middot; On the Public Record</span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="bar-in masthead-in">
+      <a class="wordmark" href="/">
+        <img class="seal-img" src="/wa-seal.svg" alt="Seal of the State of Washington" width="1105" height="1097">
+        <span>
+          <span class="wordmark-name">Audit Them Externally</span>
+          <span class="wordmark-sub">An Unofficial Citizen Audit of Washington State Government</span>
+        </span>
+      </a>
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+    </div>
+  </div>
   <nav class="site-nav" aria-label="Site">
-    <a href="/">Home</a>
-    <a href="/system.html">The System</a>
-    <a href="/cases.html">Cases</a>
-    <a href="/documents.html">Documents</a>
-    <a href="/requests.html" aria-current="page">Records Requests</a>
-    <a href="/corrections.html">Corrections</a>
+    <div class="bar-in nav-in">
+      <a href="/">Home</a>
+      <a href="/system.html">The System</a>
+      <a href="/cases.html">Cases</a>
+      <a href="/documents.html">Documents</a>
+      <a href="/requests.html" aria-current="page">Records Requests</a>
+      <a href="/corrections.html">Corrections</a>
+    </div>
   </nav>
+  <p class="iteration-note"><span class="bar-in note-in">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</span></p>
 </header>
 
+<div class="wrap">
+
 <main>
-<section aria-labelledby="requests">
+<section class="reveal" aria-labelledby="requests">
+  <p class="eyebrow">The paper trail</p>
   <h1 id="requests">Records requests</h1>
   <p>The bottom loop of the system, in the open. Each request below exists because a document the case needs is held by an agency and posted nowhere.</p>
   <div class="req-grid">
-    <div class="req-card">
+    <div class="req-card reveal">
       <h3>HCA -- Public Records Act</h3>
       <p><span class="chip">BEING FILED</span></p>
       <p>Going in through HCA's public disclosure portal. It asks for the CMS-21 reports as originally filed for FFY2020-2025, with every corrected version; the January 2024 CMS notification and HCA's responses to it; and the internal workpapers that quantify the underreporting. This is the request that closes gaps 1, 2, and 7.</p>
     </div>
-    <div class="req-card">
+    <div class="req-card reveal">
       <h3>OFM -- Public Records Act</h3>
       <p><span class="chip">PREPARED -- RELEASE PENDING</span></p>
       <p>Written and ready. It asks for the records showing when OFM and the Governor's budget office were first told of the January 2024 flag, and for the Medical Assistance Expenditure Forecast workbooks -- the February and October editions, 2024-2026 -- the state-side spending numbers that are never posted. It closes gap 5 and dates OFM's knowledge.</p>
     </div>
-    <div class="req-card">
+    <div class="req-card reveal">
       <h3>CMS -- Freedom of Information Act</h3>
       <p><span class="chip">PREPARED -- RELEASE PENDING</span></p>
       <p>Written and ready. It asks for the January 2024 notification from the federal side, and for any disallowance, deferral, or repayment determination on Washington's CHIP awards -- or a statement that none exists. It closes gaps 2 and 6.</p>
     </div>
-    <div class="req-card">
+    <div class="req-card reveal">
       <h3>Senate -- not filed</h3>
       <p><span class="chip">NOT FILED -- BY DECISION</span></p>
       <p>Not filed, by the proxy's decision. A records center would be asked to pull together what the Legislature scattered across a hundred postings; instead, the Senate-side record was pulled together directly from those postings. The pull-together is in Case 1's file -- and it found the staff email's math posted nowhere, which is why gap 8 stands.</p>
@@ -53,12 +75,16 @@
 </section>
 </main>
 
-<footer>
-  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
-  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
-</footer>
-
 </div>
 
+<footer class="site-foot">
+<div class="bar-in">
+<p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
+</div>
+</footer>
+
+<script src="/site.js" defer></script>
 </body>
 </html>

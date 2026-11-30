@@ -7,24 +7,46 @@
 <meta name="description" content="An unofficial, citizen-run audit of Washington state government -- coordinated by Natalie Cole-Clift Spiva, acting as proxy.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c2b1a">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <p class="site-title"><a href="/">Audit Them Externally</a></p>
+<header class="site-head">
+  <div class="utility-bar">
+    <div class="bar-in">
+      <span>An Unofficial Citizen Audit</span>
+      <span class="utility-right">Washington State &middot; On the Public Record</span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="bar-in masthead-in">
+      <a class="wordmark" href="/">
+        <img class="seal-img" src="/wa-seal.svg" alt="Seal of the State of Washington" width="1105" height="1097">
+        <span>
+          <span class="wordmark-name">Audit Them Externally</span>
+          <span class="wordmark-sub">An Unofficial Citizen Audit of Washington State Government</span>
+        </span>
+      </a>
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+    </div>
+  </div>
   <nav class="site-nav" aria-label="Site">
-    <a href="/">Home</a>
-    <a href="/system.html">The System</a>
-    <a href="/cases.html" aria-current="page">Cases</a>
-    <a href="/documents.html">Documents</a>
-    <a href="/requests.html">Records Requests</a>
-    <a href="/corrections.html">Corrections</a>
+    <div class="bar-in nav-in">
+      <a href="/">Home</a>
+      <a href="/system.html">The System</a>
+      <a href="/cases.html" aria-current="page">Cases</a>
+      <a href="/documents.html">Documents</a>
+      <a href="/requests.html">Records Requests</a>
+      <a href="/corrections.html">Corrections</a>
+    </div>
   </nav>
+  <p class="iteration-note"><span class="bar-in note-in">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</span></p>
 </header>
 
+<div class="wrap">
+
 <main>
-<section aria-labelledby="cases">
+<section class="reveal" aria-labelledby="cases">
+  <p class="eyebrow">Case File 01 &middot; Open</p>
   <h1 id="cases">Case 1: Health Care Authority -- CHIP reporting</h1>
   <details class="case-card" open>
     <summary>Case 1: Health Care Authority -- CHIP reporting <span class="chip">OPEN</span></summary>
@@ -73,16 +95,53 @@
       <li><strong>Gap 8 -- The October 28, 2026 staff email and its calculation.</strong> <span class="chip">OPEN</span><br>Known only through press quotation; posted nowhere (finding 5). <em>Closes with: release of the email and its workpapers.</em></li>
     </ul>
   </details>
+    <h2 id="timeline">The case, in time</h2>
+  <ol class="timeline">
+    <li class="tl-item reveal">
+      <span class="tl-date">2020 -- 2025</span>
+      <h3>The underreporting</h3>
+      <p>HCA underreports Washington's CHIP spending to CMS across six federal fiscal years. The children the program serves never stop being served -- the caseload grows the whole time (finding 3).</p>
+    </li>
+    <li class="tl-item major reveal">
+      <span class="tl-date">January 2024</span>
+      <h3>CMS flags the problem</h3>
+      <p>CMS alerts HCA to the problem and the coming reduction. The Governor's budget office and the Legislature's budget writers are not told.</p>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-date">Federal fiscal year 2024</span>
+      <h3>A normal year in the award record</h3>
+      <p>The federal allotment stands intact at <span class="hard-number">$263,590,840</span>. The cut described as starting in FFY2024 does not appear in the award amounts -- that date is the notice, not the reduction.</p>
+    </li>
+    <li class="tl-item major reveal">
+      <span class="tl-date">Federal fiscal year 2025</span>
+      <h3>The cut lands</h3>
+      <p>The first reduced allotment in the record: <span class="hard-number">$135,543,946</span> -- roughly half the year before.</p>
+    </li>
+    <li class="tl-item major reveal">
+      <span class="tl-date">October 28, 2026</span>
+      <h3>Surfaced</h3>
+      <p>Senate staff bring the problem to the budget writers -- the first time OFM and the Legislature's budget writers are told, nearly three years after the warning.</p>
+    </li>
+    <li class="tl-item reveal">
+      <span class="tl-date">November 2026</span>
+      <h3>Admitted</h3>
+      <p>HCA admits the underreporting publicly, as reported by Axios Seattle and The Center Square. This audit opens Case 1 on the public record.</p>
+    </li>
+  </ol>
   <p>Future cases are listed on the <a href="/cases.html">Cases page</a> as they open. Any Washington state agency is in scope.</p>
 </section>
 </main>
 
-<footer>
-  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
-  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
-</footer>
-
 </div>
 
+<footer class="site-foot">
+<div class="bar-in">
+<p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
+</div>
+</footer>
+
+<script src="/site.js" defer></script>
 </body>
 </html>
