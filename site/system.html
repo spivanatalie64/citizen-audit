@@ -7,24 +7,51 @@
 <meta name="description" content="An unofficial, citizen-run audit of Washington state government -- coordinated by Natalie Cole-Clift Spiva, acting as proxy.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c2b1a">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <p class="site-title"><a href="/">Audit Them Externally</a></p>
+<header class="site-head">
+  <div class="utility-bar">
+    <div class="bar-in">
+      <span>An Unofficial Citizen Audit</span>
+      <span class="utility-right">Washington State &middot; On the Public Record</span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="bar-in masthead-in">
+      <a class="wordmark" href="/">
+        <img class="seal-img" src="/wa-seal.svg" alt="Seal of the State of Washington" width="1105" height="1097">
+        <span>
+          <span class="wordmark-name">Audit Them Externally</span>
+          <span class="wordmark-sub">An Unofficial Citizen Audit of Washington State Government</span>
+        </span>
+      </a>
+      <div class="masthead-side">
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+      <p class="how-link-line"><button type="button" class="how-link" data-how-open>click here if you want to understand how this works</button></p>
+    </div>
+    </div>
+  </div>
   <nav class="site-nav" aria-label="Site">
-    <a href="/">Home</a>
-    <a href="/system.html" aria-current="page">The System</a>
-    <a href="/cases.html">Cases</a>
-    <a href="/documents.html">Documents</a>
-    <a href="/requests.html">Records Requests</a>
-    <a href="/corrections.html">Corrections</a>
+    <div class="bar-in nav-in">
+      <a href="/">Home</a>
+      <a href="/system.html" aria-current="page">The System</a>
+      <a href="/cases.html">Cases</a>
+      <a href="/documents.html">Documents</a>
+      <a href="/topics.html">Topics</a>
+      <a href="/agencies.html">Agencies</a>
+      <a href="/requests.html">Records Requests</a>
+      <a href="/corrections.html">Corrections</a>
+    </div>
   </nav>
+  <p class="iteration-note"><span class="bar-in note-in">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</span></p>
 </header>
 
+<div class="wrap">
+
 <main>
-<section aria-labelledby="system">
+<section class="reveal" aria-labelledby="system">
+  <p class="eyebrow">The method, in the open</p>
   <h1 id="system">The system</h1>
   <p>The audit runs as one connected workflow. Public sources feed a standing watch; the watch feeds the case files; the case files are verified against their source documents; verified findings are published here, in full. When a needed document exists but is not posted anywhere, the loop at the bottom sends a records request out to the agency that holds it -- and whatever comes back, including a refusal, re-enters the same pipeline. Click any part of the diagram to see what it does and where it stands.</p>
 
@@ -135,7 +162,7 @@
   </ul>
 </section>
 
-<section aria-labelledby="how">
+<section class="reveal" aria-labelledby="how">
   <h2 id="how">How it works, exactly</h2>
   <ol>
     <li><strong>Money, handled in the open.</strong> The costs are small by design -- public-records fees and this site's domain. Any money collected is held with published accounts, spent only on records fees and site costs, and every receipt is published here. One conflict-of-interest rule: nobody involved holds Washington state contracts.</li>
@@ -149,7 +176,7 @@
   </ol>
 </section>
 
-<section aria-labelledby="sources">
+<section class="reveal" aria-labelledby="sources">
   <h2 id="sources">Where the information comes from</h2>
   <ul>
     <li><strong>What the state reported:</strong> the financial reports the Health Care Authority files with the federal Centers for Medicare &amp; Medicaid Services for the CHIP program. These are federal filings.</li>
@@ -161,19 +188,23 @@
   </ul>
 </section>
 
-<section aria-labelledby="limits">
+<section class="reveal" aria-labelledby="limits">
   <h2 id="limits">The honest limits</h2>
   <p>This is unofficial. Its findings carry no legal authority and compel nothing; they persuade only as far as the evidence carries them. It has no subpoena power and cannot compel anyone to sit for an interview. It uses only records the public can obtain -- if a record is not public, it is not used, and the gap is listed here, so the holes in the record are as public as the record itself. This site can only post what is already public or what an agency releases; it cannot compel production -- which is exactly why the records requests are filed, and why every answer, delay, and denial is logged here.</p>
   <p>The costs are small by design: public-records fees and a few dollars a year for this site's domain, and every receipt is published here.</p>
 </section>
 </main>
 
-<footer>
+</div>
+
+<footer class="site-foot">
+<div class="bar-in">
+<p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+<p class="why-line"><a class="why-link" href="/why.html">Why did I do this?</a></p>
   <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
   <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
-</footer>
-
 </div>
+</footer>
 
 <script>
 (function () {
@@ -258,5 +289,6 @@
 })();
 </script>
 
+<script src="/site.js" defer></script>
 </body>
 </html>

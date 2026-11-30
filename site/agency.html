@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency -- Audit Them Externally</title>
+<meta name="description" content="One agency's documents in the citizen audit's living archive, with a search and an ask tool scoped to that agency only.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c2b1a">
+</head>
+<body data-archive-page="agency">
+<header class="site-head">
+  <div class="utility-bar">
+    <div class="bar-in">
+      <span>An Unofficial Citizen Audit</span>
+      <span class="utility-right">Washington State &middot; On the Public Record</span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="bar-in masthead-in">
+      <a class="wordmark" href="/">
+        <img class="seal-img" src="/wa-seal.svg" alt="Seal of the State of Washington" width="1105" height="1097">
+        <span>
+          <span class="wordmark-name">Audit Them Externally</span>
+          <span class="wordmark-sub">An Unofficial Citizen Audit of Washington State Government</span>
+        </span>
+      </a>
+      <div class="masthead-side">
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+      <p class="how-link-line"><button type="button" class="how-link" data-how-open>click here if you want to understand how this works</button></p>
+    </div>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Site">
+    <div class="bar-in nav-in">
+      <a href="/">Home</a>
+      <a href="/system.html">The System</a>
+      <a href="/cases.html">Cases</a>
+      <a href="/documents.html">Documents</a>
+      <a href="/topics.html">Topics</a>
+      <a href="/agencies.html" aria-current="page">Agencies</a>
+      <a href="/requests.html">Records Requests</a>
+      <a href="/corrections.html">Corrections</a>
+    </div>
+  </nav>
+  <p class="iteration-note"><span class="bar-in note-in">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</span></p>
+</header>
+
+<div class="wrap">
+
+<main>
+<section class="reveal" aria-labelledby="agency-title">
+  <p class="eyebrow">The archive &middot; Agency</p>
+  <h1 id="agency-title">Agency</h1>
+  <p id="agency-stats">Reading the archive catalog...</p>
+</section>
+
+<section class="archive-panel reveal" aria-labelledby="agency-search-heading">
+  <h2 id="agency-search-heading">Search this agency's documents</h2>
+  <form id="agency-search-form" class="archive-form">
+    <label class="visually-hidden" for="agency-search-q">Search this agency's documents</label>
+    <input id="agency-search-q" type="search" placeholder="Search only this agency's documents" autocomplete="off">
+    <button type="submit" class="btn btn-gold">Search</button>
+  </form>
+  <div id="agency-search-results" class="search-results" aria-live="polite"></div>
+</section>
+
+<section class="archive-panel reveal" aria-labelledby="agency-ask-heading">
+  <h2 id="agency-ask-heading">Ask about this agency's documents</h2>
+  <p>Answers come only from this agency's documents in the archive, under the same rule as the whole-archive ask: the answer must quote the line word-for-word, name the document number, and link the document -- and if it cannot be grounded in a quote, the archive says so instead of guessing. Two checks run before any answer is shown.</p>
+  <form id="agency-ask-form" class="archive-form">
+    <label class="visually-hidden" for="agency-ask-q">Ask a question about this agency's documents</label>
+    <input id="agency-ask-q" type="text" placeholder="Ask about this agency's documents" autocomplete="off" maxlength="1000">
+    <button type="submit" class="btn btn-evergreen">Ask the AI</button>
+  </form>
+  <div id="agency-ask-answer" class="ask-answer" aria-live="polite"></div>
+</section>
+
+<section class="reveal" aria-labelledby="agency-docs-heading">
+  <h2 id="agency-docs-heading">Documents from this agency</h2>
+  <div id="agency-docs"><p class="archive-note2">Reading the archive...</p></div>
+  <p><a href="/agencies.html">All agencies</a> &middot; <a href="/search.html">Search the whole archive</a></p>
+</section>
+</main>
+
+</div>
+
+<footer class="site-foot">
+<div class="bar-in">
+<p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+<p class="why-line"><a class="why-link" href="/why.html">Why did I do this?</a></p>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
+</div>
+</footer>
+
+<script src="/site.js" defer></script>
+<script src="/archive-pages.js" defer></script>
+</body>
+</html>

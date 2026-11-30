@@ -7,40 +7,74 @@
 <meta name="description" content="An unofficial, citizen-run audit of Washington state government -- coordinated by Natalie Cole-Clift Spiva, acting as proxy.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c2b1a">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <p class="site-title"><a href="/">Audit Them Externally</a></p>
+<header class="site-head">
+  <div class="utility-bar">
+    <div class="bar-in">
+      <span>An Unofficial Citizen Audit</span>
+      <span class="utility-right">Washington State &middot; On the Public Record</span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="bar-in masthead-in">
+      <a class="wordmark" href="/">
+        <img class="seal-img" src="/wa-seal.svg" alt="Seal of the State of Washington" width="1105" height="1097">
+        <span>
+          <span class="wordmark-name">Audit Them Externally</span>
+          <span class="wordmark-sub">An Unofficial Citizen Audit of Washington State Government</span>
+        </span>
+      </a>
+      <div class="masthead-side">
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+      <p class="how-link-line"><button type="button" class="how-link" data-how-open>click here if you want to understand how this works</button></p>
+    </div>
+    </div>
+  </div>
   <nav class="site-nav" aria-label="Site">
-    <a href="/">Home</a>
-    <a href="/system.html">The System</a>
-    <a href="/cases.html" aria-current="page">Cases</a>
-    <a href="/documents.html">Documents</a>
-    <a href="/requests.html">Records Requests</a>
-    <a href="/corrections.html">Corrections</a>
+    <div class="bar-in nav-in">
+      <a href="/">Home</a>
+      <a href="/system.html">The System</a>
+      <a href="/cases.html" aria-current="page">Cases</a>
+      <a href="/documents.html">Documents</a>
+      <a href="/topics.html">Topics</a>
+      <a href="/agencies.html">Agencies</a>
+      <a href="/requests.html">Records Requests</a>
+      <a href="/corrections.html">Corrections</a>
+    </div>
   </nav>
+  <p class="iteration-note"><span class="bar-in note-in">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</span></p>
 </header>
 
+<div class="wrap">
+
 <main>
-<section aria-labelledby="cases">
+<section class="reveal" aria-labelledby="cases">
+  <p class="eyebrow">The docket</p>
   <h1 id="cases">Cases</h1>
   <p>This audit covers Washington state government as a whole. You can point at any agency, any program, any decision: everything in Washington state government is in scope.</p>
   <p>Case 1 is the first case this audit has opened. New cases open as the record surfaces, and the method does not change: public money, public records, public copies, published findings. Each case gets its own page, and every case is listed here.</p>
-  <ul class="gap-list">
-    <li><strong><a href="/case-1.html">Case 1: Health Care Authority -- CHIP reporting</a></strong> <span class="chip">OPEN</span><br>HCA admitted it underreported Washington's CHIP spending to CMS for 2020-2025. The findings, the figures, and the gaps are in the case file.</li>
-  </ul>
+  <div class="case-index reveal">
+    <p class="case-docket"><span>Case File 01</span><span class="chip">OPEN</span></p>
+    <h3><a href="/case-1.html">Case 1: Health Care Authority -- CHIP reporting</a></h3>
+    <p>HCA admitted it underreported Washington's CHIP spending to CMS for 2020-2025. The findings, the figures, and the gaps are in the case file.</p>
+  </div>
   <p>Future cases will be listed here as they open.</p>
 </section>
 </main>
 
-<footer>
-  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
-  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
-</footer>
-
 </div>
 
+<footer class="site-foot">
+<div class="bar-in">
+<p class="foot-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+<p class="why-line"><a class="why-link" href="/why.html">Why did I do this?</a></p>
+  <p class="no-collect">No trackers. No cookies. No analytics. This site collects nothing.</p>
+  <p>Figures on this page are drawn from the public record: HCA's admitted underreporting (reported by Axios Seattle and The Center Square, November 2026), Senate Ways &amp; Means staff estimates, and CMS correspondence as reported.</p>
+</div>
+</footer>
+
+<script src="/site.js" defer></script>
 </body>
 </html>

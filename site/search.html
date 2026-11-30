@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the Archive -- A Citizen Audit of Washington State Government</title>
+<meta name="description" content="Search the citizen audit's whole document archive, or ask a question and get an answer that quotes the line, gives the document number, and links the document itself.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="/">
+      <img class="seal" src="/wa-seal.svg" alt="Seal of the State of Washington" width="52" height="52">
+      <span class="wordmark-text">
+        <span class="wordmark-name">A Citizen Audit</span>
+        <span class="wordmark-sub">of Washington State Government</span>
+      </span>
+    </a>
+    <div class="masthead-side">
+      <p class="masthead-status"><span class="status-dot" aria-hidden="true"></span>System status: running</p>
+      <p class="how-link-line"><button type="button" class="how-link" data-how-open>click here if you want to understand how this works</button></p>
+    </div>
+  </div>
+  <p class="iteration-note">This site is an earlier iteration of the audit. The work is ongoing, and later iterations will supersede what is published here.</p>
+  <nav class="site-nav" aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/case-1.html">Case 1</a>
+    <a href="/documents.html">Documents</a>
+      <a href="/topics.html">Topics</a>
+      <a href="/agencies.html">Agencies</a>
+    <a href="/system.html">The System</a>
+    <a href="/method.html">Method</a>
+    <a href="/about.html">About</a>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <p class="eyebrow">The archive</p>
+    <h1>Search the archive.</h1>
+    <p class="lede">Every document the audit holds, cataloged and full-text searchable -- and an ask tool that answers from those documents only, quoting the line, giving the document number, and linking the document itself. <span id="archive-stats">The archive is being cataloged now.</span></p>
+  </section>
+
+  <section class="archive-panel reveal" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search the Docs</h2>
+    <form id="search-form" class="archive-form">
+      <label class="visually-hidden" for="search-q">Search the documents</label>
+      <input id="search-q" type="search" placeholder="Try: allotment 2025, caseload forecast, award" autocomplete="off">
+      <button type="submit" class="btn btn-gold">Search the Docs</button>
+    </form>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </section>
+
+  <section class="archive-panel reveal" id="ask" aria-labelledby="ask-heading">
+    <h2 id="ask-heading">Ask the AI</h2>
+    <p>Ask a question about the documents. Every answer is checked twice against the archive before it is shown: the quote must appear word-for-word in its document, and a second, separate check attacks the answer for anything the documents do not support. If an answer cannot be grounded in a verbatim quote, the archive says so instead of guessing.</p>
+    <form id="ask-form" class="archive-form">
+      <label class="visually-hidden" for="ask-q">Ask a question about the documents</label>
+      <input id="ask-q" type="text" placeholder="Try: What was Washington's CHIP allotment in FFY2025?" autocomplete="off" maxlength="1000">
+      <button type="submit" class="btn btn-evergreen">Ask the AI</button>
+    </form>
+    <div id="ask-answer" class="ask-answer" aria-live="polite"></div>
+  </section>
+
+  <section class="band reveal" aria-labelledby="how-archive">
+    <h2 id="how-archive">How the archive works</h2>
+    <p>The archive imports documents from its source registry on an hourly cycle -- importing, cataloging, and indexing as new material arrives, with no write access from the public side. Each document carries a permanent archive number (CA-0001 and counting), its agency or source, its year, and its own identifier where it has one. The depth fills in source by source: the seed is the audit's Case 1 corpus, and productions received under the Public Records Act are added as they land.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-creed">A free citizen's audit -- published in the open, for anyone to check.</p>
+  <p class="why-line"><a class="why-link" href="/why.html">Why did I do this?</a></p>
+  <p>An unofficial citizen audit. Not affiliated with the State of Washington. Built from primary public records; every figure on this site can be checked against the documents in the archive.</p>
+  <p>No trackers. No cookies. <a href="https://github.com/spivanatalie64/citizen-audit">Source on GitHub</a>.</p>
+</footer>
+
+<script>
+(function () {
+  var API = "https://track.acreetionos.org/archive";
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  function bold(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  // Archive stats line
+  fetch(API + "/catalog").then(function (r) { return r.json(); }).then(function (c) {
+    var el = document.getElementById("archive-stats");
+    if (el && c.documents) {
+      el.textContent = "The archive currently holds " + c.documents + " documents (" +
+        c.text_indexed + " full-text indexed), catalog years " + c.years.min + " to " + c.years.max + ".";
+    }
+  }).catch(function () { /* keep the static line */ });
+
+  // Search the Docs
+  var sForm = document.getElementById("search-form");
+  var sOut = document.getElementById("search-results");
+  sForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = document.getElementById("search-q").value.trim();
+    if (!q) return;
+    sOut.innerHTML = "<p class='archive-note'>Searching the archive...</p>";
+    fetch(API + "/search?q=" + encodeURIComponent(q) + "&limit=12")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.results || !d.results.length) {
+          sOut.innerHTML = "<p class='archive-note'>No documents match that search yet. The archive grows source by source; try fewer or different words.</p>";
+          return;
+        }
+        var html = "<p class='archive-note'>" + d.count + " document" + (d.count === 1 ? "" : "s") + " found.</p>";
+        d.results.forEach(function (r) {
+          html += "<article class='result-card'>" +
+            "<p class='result-meta'><span class='doc-number'>" + esc(r.number) + "</span> " +
+            esc(r.agency || "") + (r.year ? " · " + esc(r.year) : "") +
+            (r.native_id ? " · " + esc(r.native_id) : "") + "</p>" +
+            "<h3><a href='" + esc(r.url) + "'>" + esc(r.title) + "</a></h3>" +
+            (r.snippet_html ? "<p class='result-snippet'>" + r.snippet_html + "</p>" : "") +
+            "<p><a href='" + esc(r.url) + "'>Open the document</a></p></article>";
+        });
+        sOut.innerHTML = html;
+      })
+      .catch(function () {
+        sOut.innerHTML = "<p class='archive-note'>The archive search did not answer. Try again in a moment.</p>";
+      });
+  });
+
+  // Ask the AI
+  var aForm = document.getElementById("ask-form");
+  var aOut = document.getElementById("ask-answer");
+  aForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = document.getElementById("ask-q").value.trim();
+    if (!q) return;
+    aOut.innerHTML = "<p class='archive-note'>Reading the archive and checking the answer twice -- this can take a minute.</p>";
+    fetch(API + "/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q})
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var html = "";
+        (d.text || "").split(/\n{2,}/).forEach(function (para) {
+          html += "<p>" + bold(para).replace(/\n/g, "<br>") + "</p>";
+        });
+        if (d.verified && d.sources && d.sources.length) {
+          html += "<div class='ask-sources'><p class='ask-sources-head'>From the documents:</p>";
+          d.sources.forEach(function (s) {
+            html += "<blockquote class='ask-quote'>&ldquo;" + esc(s.quote) + "&rdquo;" +
+              "<cite>-- " + esc(s.number) + ", " + esc(s.title || "") +
+              " · <a href='" + esc(s.url) + "'>Read the document</a></cite></blockquote>";
+          });
+          html += "</div><p class='verified-line'>Verified against the documents -- two checks passed.</p>";
+        } else if (d.verified) {
+          html += "<p class='verified-line'>Checked against the documents -- two checks passed.</p>";
+        }
+        aOut.innerHTML = html;
+      })
+      .catch(function () {
+        aOut.innerHTML = "<p class='archive-note'>The ask tool did not answer. Try again in a moment.</p>";
+      });
+  });
+
+  // Arriving with #ask (e.g. from the homepage button) focuses the ask box.
+  if (location.hash === "#ask") {
+    var box = document.getElementById("ask-q");
+    if (box) box.focus();
+  }
+})();
+</script>
+<script src="/site.js"></script>
+</body>
+</html>
